@@ -1,0 +1,6 @@
+{"question": "When should I change the cutting tool?", "source": "sample_guide.md", "section": "Tool wear and replacement"}
+{"question": "What if torque is high and the tool is already worn?", "source": "sample_guide.md", "section": "Overstrain with a worn tool"}
+{"question": "Machine runs hot at low speed, what do I check?", "source": "sample_guide.md", "section": "Heat dissipation and cooling"}
+{"question": "Spindle power is too low, which parts should I inspect?", "source": "sample_guide.md", "section": "Spindle drive power out of range"}
+{"question": "How do I check a faulty sensor reading?", "source": "sample_guide.md", "section": "Sensor checks"}
+{"question": "What must be done before opening the machine for repair?", "source": "sample_guide.md", "section": "Safe shutdown before maintenance"}
