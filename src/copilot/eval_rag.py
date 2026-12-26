@@ -29,15 +29,15 @@ def recall_at(k, retriever, questions):
 
 
 if __name__ == "__main__":
-    questions, r = load_questions(), Retriever()
+    questions, r = load_questions(), Retriever(method="hybrid")
     known = {(c.source, c.section) for c in r.chunks}
     missing = {(a["source"], a["section"]) for q in questions for a in q["answers"]} - known
     if missing:
         raise SystemExit(f"Answers not found in data/manuals: {sorted(missing)}\nSee docs/manuals.md")
     print(f"{len(questions)} questions, {len(r.chunks)} chunks")
-    for k in (1, 3, 5):
-        print(f"Recall@{k}: {recall_at(k, r, questions):.2f}")
-    print("\nNot found in the top 5:")
+    for r.method in ("keyword", "hybrid", "embedding"):  # hybrid loads what the other two need
+        print(f"{r.method:10}", *(f"Recall@{k} {recall_at(k, r, questions):.2f}" for k in (1, 3, 5)))
+    print("\nNot found in the top 5 by embedding search:")
     for q in questions:
         if first_hit(r, q, 5) is None:
             print("-", q["question"])

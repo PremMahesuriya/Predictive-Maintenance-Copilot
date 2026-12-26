@@ -5,5 +5,6 @@ DATA_CSV = ROOT / "data" / "raw" / "ai4i2020.csv"
 DEMO_CSV = ROOT / "data" / "raw" / "demo.csv"
 MANUALS = ROOT / "data" / "manuals"
 MODEL_FILE = ROOT / "models" / "model.joblib"
+EMBEDDING_DIR = ROOT / "models" / "embedding"
 METRICS_FILE = ROOT / "models" / "metrics.json"
 SEED = 42

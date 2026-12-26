@@ -1,11 +1,13 @@
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
 from copilot import api, data, eval_rag, predict, rag, train, tune
 from copilot.rag import Retriever
+from copilot.report import DEFAULT_SEARCH, build_queries
 
 MANUALS = Path(__file__).parent / "fixtures" / "manuals"
 RISKY = dict(type="L", air_temperature=302, process_temperature=310, rotational_speed=1300, torque=65, tool_wear=230)
@@ -104,3 +106,47 @@ def test_pdf_text_is_saved_until_the_file_changes(tmp_path, monkeypatch):
     assert rag.pdf_pages(pdf) == rag.pdf_pages(pdf) == ["old text"] and len(reads) == 1
     pdf.write_text("much newer text")
     assert rag.pdf_pages(pdf) == ["much newer text"] and len(reads) == 2
+
+
+class FakeEmbedder:
+    """Knows one idea, cooling, and counts how often it embeds the manuals."""
+    name, calls = "fake", 0
+
+    def vector(self, text):
+        cool = any(w in text.lower() for w in ("coolant", "airflow", "chilly"))
+        return np.array([1.0, 0.0] if cool else [0.0, 1.0])
+
+    def passages(self, texts):
+        self.calls += 1
+        return np.array([self.vector(t) for t in texts])
+
+    query = vector
+
+
+def test_embedding_and_hybrid_find_what_keywords_miss(tmp_path):
+    (tmp_path / "a.md").write_text("## Wear\nReplace the tool.\n\n## Heat\nCheck coolant level.\n")
+    fake = FakeEmbedder()
+    assert Retriever(tmp_path).search("chilly") == []
+    for method in ("embedding", "hybrid"):
+        assert Retriever(tmp_path, method, fake).search("chilly", 1)[0][0].section == "Heat"
+    assert fake.calls == 1  # the second search reused the saved vectors
+    (tmp_path / "a.md").write_text("## Heat\nCheck airflow.\n")
+    Retriever(tmp_path, "embedding", fake)
+    assert fake.calls == 2
+
+
+def test_every_query_gets_a_page():
+    found = Retriever(MANUALS).search_many(["coolant flow fan airflow", "sensor cable connector"], 2)
+    assert [c.section for c, _ in found] == ["Heat dissipation and cooling", "Sensor checks"]
+
+
+def test_queries_follow_the_drivers():
+    ask = lambda *names: build_queries({"drivers": [{"feature": n} for n in names]})
+    assert "coolant" in ask("temp_diff", "type")[0] and len(ask("temp_diff", "type")) == 1
+    assert ask("type") == [DEFAULT_SEARCH]
+    assert all(ask(f) != [DEFAULT_SEARCH] for f in data.FEATURES if f != "type")
+
+
+def test_short_pdf_leftovers_are_skipped(tmp_path, monkeypatch):
+    monkeypatch.setattr(rag, "pdf_pages", lambda path: ["MILLING CUTTERS.", "x" * 1000])
+    assert [c.section for c in rag.read_pdf(tmp_path / "m.pdf")] == ["page 2", "page 2"]

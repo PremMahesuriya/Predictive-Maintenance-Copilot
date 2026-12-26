@@ -3,22 +3,24 @@ import os
 
 import httpx
 
-# Plain words for the search query built from the SHAP drivers
-SEARCH_TERMS = {
-    "type": "product quality variant load limit",
-    "air_temperature": "ambient air temperature cooling",
-    "process_temperature": "process temperature overheating cooling",
-    "temp_diff": "heat dissipation cooling airflow",
-    "rotational_speed": "spindle rotational speed",
-    "torque": "torque overload",
-    "power_w": "power spindle drive motor load",
-    "tool_wear": "tool wear replacement",
-    "strain": "overstrain worn tool high torque",
+# One search per SHAP driver. Each names the machine, because the manuals also cover other equipment.
+SEARCHES = {
+    "air_temperature": "keeping a milling machine motor cool in a hot workshop",
+    "process_temperature": "using coolant to cool the cutter and workpiece while milling",
+    "temp_diff": "using coolant to remove heat while milling",
+    "rotational_speed": "choosing the right spindle speed for a milling cutter",
+    "torque": "cutting force too high, reduce feed and depth of cut when milling",
+    "power_w": "milling machine power limits and motor overload",
+    "tool_wear": "worn milling cutter, when to sharpen or replace it",
+    "strain": "worn milling cutter under heavy load, sharpen it or reduce the depth of cut",
 }
+DEFAULT_SEARCH = "care and maintenance of a milling machine"
 
 
-def build_query(prediction):
-    return " ".join(SEARCH_TERMS[d["feature"]] for d in prediction["drivers"])
+def build_queries(prediction):
+    """Product type is skipped: it is a quality grade, and no manual covers it."""
+    return [SEARCHES[d["feature"]] for d in prediction["drivers"]
+            if d["feature"] in SEARCHES] or [DEFAULT_SEARCH]
 
 
 def template(prediction, hits):

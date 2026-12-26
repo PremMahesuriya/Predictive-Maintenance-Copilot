@@ -1,0 +1,6 @@
+{
+  "HDF": {"meaning": "heat dissipation failure", "answers": {"army_machine_tools.pdf": [187, 200], "army_milling.pdf": [23, 46], "doe_om_ch9.pdf": [113, 114, 116, 117, 118]}},
+  "OSF": {"meaning": "overstrain: worn tool under high torque", "answers": {"army_machine_tools.pdf": [187, 199, 229], "army_milling.pdf": [21, 22, 46]}},
+  "PWF": {"meaning": "cutting power too high or too low", "answers": {"army_machine_tools.pdf": [187, 198, 199], "army_milling.pdf": [20, 21, 46], "doe_om_ch9.pdf": [116, 117]}},
+  "TWF": {"meaning": "tool wear", "answers": {"army_machine_tools.pdf": [187, 229], "army_milling.pdf": [45, 46]}}
+}

@@ -1,16 +1,21 @@
 """Split manuals into chunks and search them.
 
-This is a TF-IDF baseline that needs no API key. In Phase 3, add embeddings
-and compare them with this baseline using eval_rag.py.
+keyword    TF-IDF: matches the same words
+embedding  a small local model: matches similar meaning
+hybrid     both lists merged by rank (RRF)
 """
+import hashlib
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass
+from itertools import zip_longest
 
+import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from .config import MANUALS
+from .config import EMBEDDING_DIR, MANUALS
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # hide long font warnings; the text reads fine
 
@@ -48,21 +53,96 @@ def pdf_pages(path):
     return pages
 
 
-def read_pdf(path, size=900, overlap=150):
+def read_pdf(path, size=900, overlap=150, shortest=200):
+    """Pieces under 200 characters are skipped: they are captions and leftovers with no advice."""
     for n, text in enumerate(pdf_pages(path), 1):
         for start in range(0, len(text), size - overlap):
-            yield Chunk(path.name, f"page {n}", text[start:start + size])
+            piece = text[start:start + size]
+            if len(piece) >= shortest:
+                yield Chunk(path.name, f"page {n}", piece)
+
+
+class Embedder:
+    """BAAI/bge-small-en-v1.5, run locally. Downloads about 67 MB the first time."""
+    name = "BAAI/bge-small-en-v1.5"
+
+    def __init__(self):
+        from fastembed import TextEmbedding
+
+        threads = max((os.cpu_count() or 2) - 2, 1)
+        self.model = TextEmbedding(self.name, cache_dir=str(EMBEDDING_DIR), threads=threads)
+
+    def passages(self, texts):
+        return np.array(list(self.model.passage_embed(texts, batch_size=32)))
+
+    def query(self, text):
+        return next(iter(self.model.query_embed(text)))
+
+
+def saved_vectors(folder, texts, embedder):
+    """Embedding every chunk is slow, so vectors are saved until the text or model changes."""
+    key = hashlib.sha256("\0".join([embedder.name, *texts]).encode()).hexdigest()
+    cache = folder / ".cache" / "vectors.npz"
+    if cache.exists():
+        with np.load(cache) as saved:
+            if str(saved["key"]) == key:
+                return saved["vectors"]
+    vectors = embedder.passages(texts)
+    cache.parent.mkdir(exist_ok=True)
+    np.savez(cache, key=key, vectors=vectors)
+    return vectors
+
+
+def merge(rankings, k=60):
+    """Reciprocal rank fusion: items near the top of several lists win. k=60 is the usual value."""
+    total = {}
+    for ranking in rankings:
+        for rank, item in enumerate(ranking, 1):
+            total[item] = total.get(item, 0) + 1 / (k + rank)
+    return sorted(total.items(), key=lambda pair: -pair[1])
 
 
 class Retriever:
-    def __init__(self, folder=MANUALS):
+    def __init__(self, folder=MANUALS, method="keyword", embedder=None):
+        if method not in ("keyword", "embedding", "hybrid"):
+            raise ValueError(f"Unknown search method: {method}")
+        self.method = method
         self.chunks = [c for p in sorted(folder.glob("*.md")) for c in read_markdown(p)]
         self.chunks += [c for p in sorted(folder.glob("*.pdf")) for c in read_pdf(p)]
         if not self.chunks:
             raise ValueError(f"No manuals found in {folder}")
-        self.vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
-        self.matrix = self.vec.fit_transform(f"{c.section} {c.text}" for c in self.chunks)
+        texts = [f"{c.section} {c.text}" for c in self.chunks]
+        if method != "embedding":
+            self.vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2), sublinear_tf=True)
+            self.matrix = self.vec.fit_transform(texts)
+        if method != "keyword":
+            self.embedder = embedder or Embedder()
+            self.vectors = saved_vectors(folder, [c.text for c in self.chunks], self.embedder)
+
+    def keyword(self, query, k):
+        s = (self.matrix @ self.vec.transform([query]).T).toarray().ravel()
+        return [(int(i), float(s[i])) for i in s.argsort()[::-1][:k] if s[i] > 0]
+
+    def embedding(self, query, k):
+        s = self.vectors @ self.embedder.query(query)
+        return [(int(i), float(s[i])) for i in s.argsort()[::-1][:k]]
+
+    def rank(self, query, k):
+        if self.method != "hybrid":
+            return getattr(self, self.method)(query, k)
+        depth = max(k, 50)
+        return merge([[i for i, _ in find(query, depth)] for find in (self.keyword, self.embedding)])[:k]
 
     def search(self, query, k=3):
-        s = (self.matrix @ self.vec.transform([query]).T).toarray().ravel()
-        return [(self.chunks[i], float(s[i])) for i in s.argsort()[::-1][:k] if s[i] > 0]
+        return [(self.chunks[i], s) for i, s in self.rank(query, k)]
+
+    def search_many(self, queries, k=3):
+        """Take the best new page for each query in turn, so that every query is represented."""
+        lists = [self.search(q, 20) for q in queries]
+        found, pages = [], set()
+        for round_ in zip_longest(*lists):
+            for chunk, s in filter(None, round_):
+                if (chunk.source, chunk.section) not in pages:
+                    pages.add((chunk.source, chunk.section))
+                    found.append((chunk, s))
+        return found[:k]

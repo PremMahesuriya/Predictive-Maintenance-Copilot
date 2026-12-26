@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from .config import MODEL_FILE
 from .predict import Predictor
 from .rag import Retriever
-from .report import build_query, write_report
+from .report import build_queries, write_report
 
 app = FastAPI(title="Predictive Maintenance Copilot")
 
@@ -30,7 +30,7 @@ def predictor():
 
 @lru_cache
 def retriever():
-    return Retriever()
+    return Retriever(method="embedding")
 
 
 def run(reading):
@@ -55,7 +55,7 @@ def diagnose(reading: Reading):
     if not result["failure_expected"]:
         return {"prediction": result, "report": "No failure expected. No action needed.", "sources": []}
     try:
-        hits = retriever().search(build_query(result))
+        hits = retriever().search_many(build_queries(result))
     except ValueError as e:
         raise HTTPException(503, "No manuals yet. See docs/manuals.md") from e
     try:

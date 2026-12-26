@@ -32,9 +32,9 @@ It is a portfolio project built on a synthetic dataset. It is not for use on rea
 | R2 | Compare three models fairly and keep the best | 1 | Done |
 | R3 | Show up to three readings that raised the risk | 1 | Done |
 | R4 | Reject invalid readings with a clear error | 1 | Done |
-| R5 | Search manuals and return numbered sources | 2 | Works on real manuals, but diagnoses often cite off-topic pages |
+| R5 | Search manuals and return numbered sources | 2 | Done. About half of the cited pages fit the failure |
 | R6 | Measure search quality on 50 questions | 2 | 50 drafted, to be checked by hand |
-| R7 | Compare keyword, embedding and hybrid search | 3 | Not started |
+| R7 | Compare keyword, embedding and hybrid search | 3 | Done: embedding wins |
 | R8 | Write the report with an LLM, citing sources | 4 | Code exists, untested |
 | R9 | Say so when the manuals don't cover the problem | 4 | Only in the LLM prompt, untested |
 | R10 | Provide a web dashboard | 5 | Not started |
@@ -46,7 +46,7 @@ It is a portfolio project built on a synthetic dataset. It is not for use on rea
 |---|---|---|
 | Test F1 | 0.889 | Reached. Do not tune further against the test set |
 | Test recall | 0.824 (56 of 68 failures) | Report as is |
-| Recall@5 on 50 questions about real manuals | 0.60 (TF-IDF) | 0.80 or more (proposed) |
+| Recall@5 on 50 questions about real manuals | 0.88 | 0.80 or more (proposed) |
 | Claims supported by the cited section, 30 reports | Not measured | 90% or more (proposed) |
 | A new user gets a diagnosis without help | No dashboard | Yes |
 

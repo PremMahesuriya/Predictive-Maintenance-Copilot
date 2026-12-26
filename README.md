@@ -18,7 +18,8 @@ $env:PYTHONPATH = "src"
 python -m copilot.data download      # AI4I 2020 dataset from UCI
 python -m copilot.train              # compare 3 models, save the best
 python -m copilot.tune               # tune with cross-validation, save the winner (about 4 min)
-python -m copilot.eval_rag           # needs the manuals, see below: Recall@1, @3, @5
+python -m copilot.eval_rag           # compare 3 search methods (needs the manuals, see below)
+python -m copilot.eval_diagnosis     # do diagnoses cite the right pages?
 python -m pytest
 uvicorn copilot.api:app --app-dir src --reload
 ```
@@ -54,14 +55,27 @@ the model the API uses.
 
 ## Search results
 
-50 questions, 558 pages from four public PDF files, TF-IDF keyword search:
+50 questions over 558 pages from four public PDF files:
 
-| Recall@1 | Recall@3 | Recall@5 |
+| Method | Recall@1 | Recall@3 | Recall@5 |
+|---|---|---|---|
+| Keyword (TF-IDF) | 0.36 | 0.58 | 0.62 |
+| Hybrid (RRF) | 0.46 | 0.72 | 0.80 |
+| **Embedding (bge-small-en-v1.5)** | **0.60** | **0.86** | **0.88** |
+
+A question counts as found if any correct page appears. The questions were drafted with AI help
+from the manual pages, before seeing any search results, and use everyday words on purpose. That
+favours embeddings. A person has not checked them yet.
+
+For diagnoses, 243 real training failures were checked against a list of fitting pages:
+
+| | At least one fitting page | Share of cited pages that fit |
 |---|---|---|
-| 0.34 | 0.56 | 0.60 |
+| Phase 2 | 0.32 | 0.11 |
+| Now | 0.68 | 0.47 |
 
-This is the baseline to beat in Phase 3. A question counts as found if any correct page appears.
-The questions were drafted with AI help from the manual pages, before seeing any search results.
+Heat failures score 0 by that list. The pages cited are about coolant and overheating, but they
+were not on the list, which was fixed before the test and left unchanged.
 
 ## Documents
 

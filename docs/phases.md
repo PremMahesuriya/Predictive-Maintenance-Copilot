@@ -7,7 +7,7 @@ notes and resume lines.
 |---|---|
 | 1. ML model | Nearly done: exploration notebook left |
 | 2. Real manuals | **In progress** |
-| 3. Better search | Not started |
+| 3. Better search | **Nearly done**: database left |
 | 4. LLM reports | Not started (basic code exists) |
 | 5. Dashboard | Not started |
 | 6. Ship | Not started (code is on GitHub) |
@@ -40,11 +40,12 @@ notes and resume lines.
 
 Needs Phase 2, because without real questions there is nothing to compare.
 
-- [ ] Run PostgreSQL with pgvector
-- [ ] Add embeddings
-- [ ] Write better search queries from the drivers, and check them on real diagnoses
-- [ ] Combine keyword and embedding results with RRF
-- [ ] Compare all three methods on the same 50 questions
+- [ ] Store the vectors in PostgreSQL with pgvector
+- [x] Add embeddings (0.88 Recall@5)
+- [x] Write better search queries from the drivers, and check them on real diagnoses
+- [ ] Review the page list for heat failures by hand (`eval/diagnoses.json`)
+- [x] Combine keyword and embedding results with RRF
+- [x] Compare all three methods on the same 50 questions: embedding wins
 
 **Done when:** one table shows all three. Keep the simplest method if hybrid doesn't win.
 
