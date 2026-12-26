@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from copilot import api, data, eval_rag, predict, rag, train, tune
+from copilot.manuals import describe
 from copilot.rag import Retriever
 from copilot.report import DEFAULT_SEARCH, build_queries
 
@@ -23,6 +24,7 @@ def client(tmp_path_factory):
         m.setattr(train, "MODEL_FILE", d / "model.joblib")
         m.setattr(train, "METRICS_FILE", d / "metrics.json")
         m.setattr(api, "MODEL_FILE", d / "model.joblib")
+        m.setattr(api, "METRICS_FILE", d / "metrics.json")
         data.make_demo(1500)
         train.train(d / "demo.csv", "demo")
         p = predict.Predictor(d / "model.joblib")
@@ -51,6 +53,9 @@ def test_risky_scores_higher_than_safe(client):
 def test_diagnose_cites_sources(client):
     body = client.post("/diagnose", json=RISKY).json()
     assert body["prediction"]["failure_expected"] and body["sources"] and "[1]" in body["report"]
+    assert 0 < body["prediction"]["threshold"] < 1 and body["written_by"] == "template"
+    first = body["sources"][0]
+    assert first["excerpt"] in first["text"] and first["cause"] in data.FEATURES
 
 
 def test_missing_manuals_give_a_clear_error(client, tmp_path, monkeypatch):
@@ -137,7 +142,7 @@ def test_embedding_and_hybrid_find_what_keywords_miss(tmp_path):
 
 def test_every_query_gets_a_page():
     found = Retriever(MANUALS).search_many(["coolant flow fan airflow", "sensor cable connector"], 2)
-    assert [c.section for c, _ in found] == ["Heat dissipation and cooling", "Sensor checks"]
+    assert [(c.section, n) for c, _, n in found] == [("Heat dissipation and cooling", 0), ("Sensor checks", 1)]
 
 
 def test_queries_follow_the_drivers():
@@ -150,3 +155,20 @@ def test_queries_follow_the_drivers():
 def test_short_pdf_leftovers_are_skipped(tmp_path, monkeypatch):
     monkeypatch.setattr(rag, "pdf_pages", lambda path: ["MILLING CUTTERS.", "x" * 1000])
     assert [c.section for c in rag.read_pdf(tmp_path / "m.pdf")] == ["page 2", "page 2"]
+
+
+def test_known_manuals_link_to_the_page():
+    known = describe(rag.Chunk("doe_om_ch9.pdf", "page 117", "text"))
+    assert known["url"].endswith("OM_9.pdf#page=117") and "Energy" in known["title"]
+    assert describe(rag.Chunk("mine.md", "Heat", "text"))["url"] is None
+
+
+def test_excerpt_skips_half_sentences_and_fits_the_query():
+    text = "iven below. Store cutters in oil paper for years. Check the coolant level every day. Keep the floor clean and dry. Then the"
+    chunk = rag.Chunk("m", "page 1", text)
+    assert Retriever(MANUALS).excerpt(chunk, "coolant level", 1) == "Check the coolant level every day."
+
+
+def test_health_reports_test_scores(client):
+    body = client.get("/health").json()
+    assert body["model_ready"] and 0 <= body["test_scores"]["recall"] <= 1

@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    A[Readings] --> B[FastAPI<br>api.py]
+    A[React dashboard] --> B[FastAPI<br>api.py]
     B --> C[Build features<br>data.py]
     C --> D[Random Forest<br>predict.py]
     D --> E[SHAP drivers<br>predict.py]
@@ -31,7 +31,9 @@ If the probability is below the threshold, `/diagnose` stops after SHAP and retu
 | `report.py` | Turn drivers into a query; write the report |
 | `eval_rag.py` | Recall@1, @3 and @5 for three search methods |
 | `eval_diagnosis.py` | Whether diagnoses cite pages about the right problem |
-| `api.py` | HTTP endpoints and input checks |
+| `manuals.py` | Titles and web links of the manuals |
+| `api.py` | HTTP endpoints, input checks, and the built dashboard |
+| `dashboard/` | React page, built with Vite |
 
 ## Model
 
@@ -67,9 +69,10 @@ tool wear.
 
 | Endpoint | Returns |
 |---|---|
-| `GET /health` | `model_ready` |
-| `POST /predict` | Model name, probability, `failure_expected`, drivers |
-| `POST /diagnose` | The prediction, a report and its sources |
+| `GET /health` | `model_ready` and the model's test scores |
+| `POST /predict` | Model name, probability, threshold, `failure_expected`, drivers |
+| `POST /diagnose` | The prediction, a report, who wrote it (`llm` or `template`), and its sources, each with the reading it was found for |
+| `GET /` | The dashboard, if it has been built |
 
 | Status | Meaning |
 |---|---|
@@ -108,5 +111,4 @@ flowchart LR
 | Change | Phase | Reason |
 |---|---|---|
 | Embeddings in pgvector | 3 | Match meaning, not just shared words |
-| React dashboard | 5 | Usable without API knowledge |
 | Docker Compose for API and database | 6 | Same setup everywhere |

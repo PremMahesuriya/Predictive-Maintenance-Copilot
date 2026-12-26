@@ -24,6 +24,7 @@ class Predictor:
             "model": self.bundle["name"],
             "trained_on": self.bundle["dataset"],
             "probability": round(prob, 4),
+            "threshold": round(self.bundle["threshold"], 4),
             "failure_expected": prob >= self.bundle["threshold"],
             "drivers": [{"feature": FEATURES[i], "value": round(float(x.iloc[0, i]), 2),
                          "impact": round(float(row[i]), 4)} for i in order if row[i] > 0],

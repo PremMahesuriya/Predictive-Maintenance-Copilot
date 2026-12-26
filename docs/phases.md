@@ -9,7 +9,7 @@ notes and resume lines.
 | 2. Real manuals | **In progress** |
 | 3. Better search | **Nearly done**: database left |
 | 4. LLM reports | Not started (basic code exists) |
-| 5. Dashboard | Not started |
+| 5. Dashboard | **Nearly done**: user test left |
 | 6. Ship | Not started (code is on GitHub) |
 
 ## Phase 1: ML model
@@ -60,9 +60,9 @@ Needs Phase 2, because without real questions there is nothing to compare.
 
 ## Phase 5: Dashboard
 
-- [ ] Add `threshold` to the API response, for the risk bar
-- [ ] Let the dashboard's address call the API
-- [ ] Build the page described in [design.md](design.md)
+- [x] Add `threshold` to the API response, for the risk bar
+- [x] Serve the dashboard from the API, so both share one address
+- [x] Build the page described in [design.md](design.md)
 - [ ] Watch one person use it without help
 
 **Done when:** that person gets a diagnosis unaided.
@@ -74,6 +74,7 @@ Needs Phase 2, because without real questions there is nothing to compare.
 - [ ] GitHub Actions running the tests
 - [ ] Rate limit
 - [ ] Deploy, making sure the server has a trained model (it isn't in Git)
-- [ ] Demo link and screenshot in the README
+- [x] Screenshot in the README
+- [ ] Demo link in the README
 
 **Done when:** the demo link works on someone else's device.

@@ -9,7 +9,8 @@ Last updated: 2026-12-26
 - Phase 1 is nearly done. The exploration notebook is left.
 - Phase 2 is under way: four PDF files from two US agencies are in, with 50 draft questions.
 - Phase 3 is nearly done. PostgreSQL with pgvector is left; Docker Desktop must be running.
-- **Next:** pgvector, or check the questions by hand and add the last three [manuals](manuals.md).
+- Phase 5 is built. Someone else still needs to try the dashboard without help.
+- **Next:** pgvector, an LLM provider, or check the questions by hand and add the last three [manuals](manuals.md).
 - The full task list is in [phases.md](phases.md).
 
 ## Current model
@@ -41,6 +42,9 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | Start with TF-IDF search | Free baseline to measure embeddings against |
 | Embedding search, not hybrid | 0.88 against 0.80 Recall@5, and simpler |
 | `fastembed` instead of `sentence-transformers` | Avoids a large PyTorch install |
+| The API serves the built dashboard | One address, so no cross-site settings are needed |
+| The dashboard centres on a drawing of the machine | The first version looked like a plain form; the drawing shows where the problem is |
+| The API loads the model and manuals at start-up | The first diagnosis no longer waits for them |
 | One search per SHAP driver | A single merged query returned vague pages |
 | LLM is optional | The project runs without a key |
 | Dataset and model stay out of Git | Both can be recreated with the README commands |
@@ -74,3 +78,4 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | 2026-12-26 | Project documents added |
 | 2026-12-26 | First real manuals and 50 questions added; search baseline measured |
 | 2026-12-26 | Embedding and hybrid search added; diagnoses now search per driver |
+| 2026-12-26 | React dashboard built, then redesigned |

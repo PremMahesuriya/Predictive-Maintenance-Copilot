@@ -137,12 +137,25 @@ class Retriever:
         return [(self.chunks[i], s) for i, s in self.rank(query, k)]
 
     def search_many(self, queries, k=3):
-        """Take the best new page for each query in turn, so that every query is represented."""
-        lists = [self.search(q, 20) for q in queries]
+        """Take the best new page for each query in turn, so that every query is represented.
+        Returns (chunk, score, position of the query that found it)."""
+        lists = [[(c, s, n) for c, s in self.search(q, 20)] for n, q in enumerate(queries)]
         found, pages = [], set()
         for round_ in zip_longest(*lists):
-            for chunk, s in filter(None, round_):
+            for chunk, s, n in filter(None, round_):
                 if (chunk.source, chunk.section) not in pages:
                     pages.add((chunk.source, chunk.section))
-                    found.append((chunk, s))
+                    found.append((chunk, s, n))
         return found[:k]
+
+    def excerpt(self, chunk, query, length=2):
+        """The sentences in a chunk that fit the query best. Chunks are cut by length, so the
+        first and last pieces are often half sentences and are left out when possible."""
+        parts = re.split(r"(?<=[a-z0-9)][.!?])\s+(?=[A-Z(])", chunk.text)
+        whole = [p for p in parts[1:-1] if len(p) > 25] or parts
+        spans = [" ".join(whole[i:i + length]) for i in range(max(len(whole) - length + 1, 1))]
+        if self.method == "keyword":
+            fit = (self.vec.transform(spans) @ self.vec.transform([query]).T).toarray().ravel()
+        else:
+            fit = self.embedder.passages(spans) @ self.embedder.query(query)
+        return re.sub(r"^\(\w\)\s+", "", spans[int(fit.argmax())])  # drop a list number such as (4)

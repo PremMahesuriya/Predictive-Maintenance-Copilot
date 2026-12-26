@@ -2,6 +2,9 @@
 __pycache__/
 .pytest_cache/
 .env
+.claude/
+node_modules/
+dashboard/dist/
 data/raw/*
 models/*
 data/manuals/*

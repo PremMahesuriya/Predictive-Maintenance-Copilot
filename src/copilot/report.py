@@ -17,25 +17,32 @@ SEARCHES = {
 DEFAULT_SEARCH = "care and maintenance of a milling machine"
 
 
+def searchable(prediction):
+    """Drivers worth a search. Product type is a quality grade, and no manual covers it."""
+    return [d["feature"] for d in prediction["drivers"] if d["feature"] in SEARCHES]
+
+
 def build_queries(prediction):
-    """Product type is skipped: it is a quality grade, and no manual covers it."""
-    return [SEARCHES[d["feature"]] for d in prediction["drivers"]
-            if d["feature"] in SEARCHES] or [DEFAULT_SEARCH]
+    return [SEARCHES[f] for f in searchable(prediction)] or [DEFAULT_SEARCH]
 
 
 def template(prediction, hits):
     drivers = ", ".join(f"{d['feature']}={d['value']}" for d in prediction["drivers"])
     lines = [f"Failure probability: {prediction['probability']:.1%}", f"Main drivers: {drivers}", "",
              "Relevant manual sections:"]
-    lines += [f"[{i}] {c.section} ({c.source}): {c.text}" for i, (c, _) in enumerate(hits, 1)]
+    lines += [f"[{i}] {c.section} ({c.source}): {c.text}" for i, (c, *_) in enumerate(hits, 1)]
     return "\n".join(lines)
+
+
+def llm_ready():
+    return bool(os.getenv("LLM_BASE_URL") and os.getenv("LLM_MODEL"))
 
 
 def write_report(prediction, hits):
     facts = template(prediction, hits)
-    url, model = os.getenv("LLM_BASE_URL"), os.getenv("LLM_MODEL")
-    if not (url and model):
+    if not llm_ready():
         return facts
+    url, model = os.getenv("LLM_BASE_URL"), os.getenv("LLM_MODEL")
     prompt = ("Write a short maintenance report: risk, likely cause, checks to do. "
               "Use only the manual sections given and cite them like [1]. "
               "If they do not cover the problem, say so. "

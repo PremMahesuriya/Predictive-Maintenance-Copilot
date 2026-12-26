@@ -6,5 +6,6 @@ DEMO_CSV = ROOT / "data" / "raw" / "demo.csv"
 MANUALS = ROOT / "data" / "manuals"
 MODEL_FILE = ROOT / "models" / "model.joblib"
 EMBEDDING_DIR = ROOT / "models" / "embedding"
+DASHBOARD = ROOT / "dashboard" / "dist"
 METRICS_FILE = ROOT / "models" / "metrics.json"
 SEED = 42

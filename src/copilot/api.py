@@ -1,17 +1,40 @@
 """uvicorn copilot.api:app --app-dir src --reload   then open /docs"""
+import json
+from contextlib import asynccontextmanager
 from functools import lru_cache
+from threading import Lock, Thread
 from typing import Literal
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .config import MODEL_FILE
+from .config import DASHBOARD, METRICS_FILE, MODEL_FILE
+from .manuals import describe
 from .predict import Predictor
 from .rag import Retriever
-from .report import build_queries, write_report
+from .report import build_queries, llm_ready, searchable, write_report
 
-app = FastAPI(title="Predictive Maintenance Copilot")
+loading = Lock()
+
+
+def load_early():
+    """Load the slow parts before anyone asks. If something is missing, the endpoint explains it."""
+    for part in (predictor, retriever):
+        try:
+            part()
+        except Exception:
+            pass
+
+
+@asynccontextmanager
+async def lifespan(app):
+    Thread(target=load_early, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Predictive Maintenance Copilot", lifespan=lifespan)
 
 
 class Reading(BaseModel):
@@ -23,14 +46,18 @@ class Reading(BaseModel):
     tool_wear: float = Field(210, ge=0, lt=500, description="minutes")
 
 
-@lru_cache
+load_predictor = lru_cache(Predictor)
+load_retriever = lru_cache(lambda: Retriever(method="embedding"))
+
+
 def predictor():
-    return Predictor()
+    with loading:  # a request that arrives during start-up waits instead of loading twice
+        return load_predictor()
 
 
-@lru_cache
 def retriever():
-    return Retriever(method="embedding")
+    with loading:
+        return load_retriever()
 
 
 def run(reading):
@@ -41,7 +68,9 @@ def run(reading):
 
 @app.get("/health")
 def health():
-    return {"model_ready": MODEL_FILE.exists()}
+    scores = json.loads(METRICS_FILE.read_text()) if METRICS_FILE.exists() else None
+    return {"model_ready": MODEL_FILE.exists(),
+            "test_scores": scores and {"dataset": scores["dataset"], **scores["test"]}}
 
 
 @app.post("/predict")
@@ -53,15 +82,22 @@ def predict(reading: Reading):
 def diagnose(reading: Reading):
     result = run(reading)
     if not result["failure_expected"]:
-        return {"prediction": result, "report": "No failure expected. No action needed.", "sources": []}
+        return {"prediction": result, "report": "No failure expected.",
+                "written_by": "template", "sources": []}
+    queries, causes = build_queries(result), searchable(result) or [None]
     try:
-        hits = retriever().search_many(build_queries(result))
+        manuals = retriever()
     except ValueError as e:
         raise HTTPException(503, "No manuals yet. See docs/manuals.md") from e
+    hits = manuals.search_many(queries)
     try:
         report = write_report(result, hits)
     except httpx.HTTPError as e:
         raise HTTPException(502, "The LLM request failed") from e
-    return {"prediction": result, "report": report,
-            "sources": [{"id": i, "file": c.source, "section": c.section, "score": round(s, 3)}
-                        for i, (c, s) in enumerate(hits, 1)]}
+    return {"prediction": result, "report": report, "written_by": "llm" if llm_ready() else "template",
+            "sources": [{"id": i, "score": round(s, 3), "cause": causes[n], **describe(c),
+                         "excerpt": manuals.excerpt(c, queries[n])} for i, (c, s, n) in enumerate(hits, 1)]}
+
+
+if DASHBOARD.exists():  # made by "npm run build"; last, so that it can't hide the API routes
+    app.mount("/", StaticFiles(directory=DASHBOARD, html=True))

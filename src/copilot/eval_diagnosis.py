@@ -39,7 +39,7 @@ def score(cases, search):
     result = {}
     for (kind, drivers), n in cases.items():
         right = {(f, f"page {p}") for f, pages in kinds[kind]["answers"].items() for p in pages}
-        fits = [(c.source, c.section) in right for c, _ in search(drivers)]
+        fits = [(c.source, c.section) in right for c, *_ in search(drivers)]
         r = result.setdefault(kind, [0, 0, 0])
         r[0] += n
         r[1] += n * any(fits)

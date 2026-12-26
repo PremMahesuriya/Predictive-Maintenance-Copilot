@@ -3,6 +3,8 @@
 Predicts machine failure from sensor readings, explains the cause with SHAP, and finds
 the matching repair steps in equipment manuals with RAG.
 
+![The dashboard showing a risky reading](docs/dashboard.jpg)
+
 ## Setup (Windows PowerShell)
 
 ```powershell
@@ -24,7 +26,21 @@ python -m pytest
 uvicorn copilot.api:app --app-dir src --reload
 ```
 
-Open http://127.0.0.1:8000/docs and try `/diagnose`.
+The API documentation is at http://127.0.0.1:8000/docs.
+
+### Dashboard
+
+Needs Node.js 22 or later. Build it once, start the API, and open http://127.0.0.1:8000:
+
+```powershell
+cd dashboard
+npm install
+npm run build
+cd ..
+```
+
+If the API was already running, restart it. To work on the page itself, keep the API running and
+use `npm run dev`. Run the dashboard's tests with `npm test`.
 
 If the download fails, get the CSV from https://archive.ics.uci.edu/dataset/601 and save it
 as `data/raw/ai4i2020.csv`. To check the code without it, run `python -m copilot.data demo`
@@ -83,7 +99,7 @@ were not on the list, which was fixed before the test and left unchanged.
 - [Architecture](docs/architecture.md): how it works
 - [Rules](docs/rules.md): how to change it safely
 - [Phases](docs/phases.md): what is done and what is next
-- [Design](docs/design.md): the planned dashboard
+- [Design](docs/design.md): how the dashboard looks and behaves
 - [Memory](docs/memory.md): decisions, results and warnings
 - [Manuals](docs/manuals.md): sources, terms and file names
 - [Build plan](docs/BUILD_PLAN.md): the original plan and interview notes
