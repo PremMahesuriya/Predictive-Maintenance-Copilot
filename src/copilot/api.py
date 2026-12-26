@@ -54,7 +54,10 @@ def diagnose(reading: Reading):
     result = run(reading)
     if not result["failure_expected"]:
         return {"prediction": result, "report": "No failure expected. No action needed.", "sources": []}
-    hits = retriever().search(build_query(result))
+    try:
+        hits = retriever().search(build_query(result))
+    except ValueError as e:
+        raise HTTPException(503, "No manuals yet. See docs/manuals.md") from e
     try:
         report = write_report(result, hits)
     except httpx.HTTPError as e:

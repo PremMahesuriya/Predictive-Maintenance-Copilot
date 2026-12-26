@@ -3,12 +3,16 @@
 This is a TF-IDF baseline that needs no API key. In Phase 3, add embeddings
 and compare them with this baseline using eval_rag.py.
 """
+import json
+import logging
 import re
 from dataclasses import dataclass
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from .config import MANUALS
+
+logging.getLogger("pypdf").setLevel(logging.ERROR)  # hide long font warnings; the text reads fine
 
 
 @dataclass
@@ -24,11 +28,28 @@ def read_markdown(path):
         yield Chunk(path.name, title.strip(), body.strip())
 
 
-def read_pdf(path, size=900, overlap=150):
+def extract_pages(path):
     from pypdf import PdfReader
 
-    for n, page in enumerate(PdfReader(path).pages, 1):
-        text = " ".join((page.extract_text() or "").split())
+    return [" ".join((page.extract_text() or "").split()) for page in PdfReader(path).pages]
+
+
+def pdf_pages(path):
+    """Text of each page. Reading a PDF is slow, so the text is saved until the file changes."""
+    cache = path.parent / ".cache" / f"{path.name}.json"
+    stamp = [path.stat().st_size, path.stat().st_mtime_ns]
+    if cache.exists():
+        saved = json.loads(cache.read_text(encoding="utf-8"))
+        if saved["stamp"] == stamp:
+            return saved["pages"]
+    pages = extract_pages(path)
+    cache.parent.mkdir(exist_ok=True)
+    cache.write_text(json.dumps({"stamp": stamp, "pages": pages}), encoding="utf-8")
+    return pages
+
+
+def read_pdf(path, size=900, overlap=150):
+    for n, text in enumerate(pdf_pages(path), 1):
         for start in range(0, len(text), size - overlap):
             yield Chunk(path.name, f"page {n}", text[start:start + size])
 

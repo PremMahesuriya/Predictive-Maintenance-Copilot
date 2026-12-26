@@ -4,7 +4,7 @@ For anyone changing this project, including AI assistants.
 
 ## Results
 
-1. Never report demo scores, or search scores from `sample_guide.md`.
+1. Never report demo scores, or search scores from the test guide in `tests/fixtures/`.
 2. Never tune, choose a model or set a threshold using the test set.
 3. Never use `TWF`, `HDF`, `PWF`, `OSF` or `RNF` as inputs.
 4. Say that AI4I 2020 is synthetic wherever results are shown.

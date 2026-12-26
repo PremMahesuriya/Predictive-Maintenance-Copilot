@@ -1,20 +1,43 @@
-"""python -m copilot.eval_rag   -> Recall@k: how often the right section is in the top k"""
+"""python -m copilot.eval_rag   -> Recall@k: how often a correct page is in the top k
+
+A question can have several correct pages, because some manuals repeat each other.
+Finding any one of them counts as a hit.
+"""
 import json
 
 from .config import ROOT
 from .rag import Retriever
 
+QUESTIONS = ROOT / "eval" / "questions.jsonl"
+
+
+def load_questions(path=QUESTIONS):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def first_hit(retriever, question, k):
+    """Position of the first correct result, or None if it is not in the top k."""
+    correct = {(a["source"], a["section"]) for a in question["answers"]}
+    for rank, (c, _) in enumerate(retriever.search(question["question"], k), 1):
+        if (c.source, c.section) in correct:
+            return rank
+    return None
+
 
 def recall_at(k, retriever, questions):
-    found = sum(any((c.source, c.section) == (q["source"], q["section"])
-                    for c, _ in retriever.search(q["question"], k)) for q in questions)
-    return found / len(questions)
+    return sum(first_hit(retriever, q, k) is not None for q in questions) / len(questions)
 
 
 if __name__ == "__main__":
-    lines = (ROOT / "eval" / "questions.jsonl").read_text(encoding="utf-8").splitlines()
-    questions = [json.loads(line) for line in lines if line.strip()]
-    r = Retriever()
+    questions, r = load_questions(), Retriever()
+    known = {(c.source, c.section) for c in r.chunks}
+    missing = {(a["source"], a["section"]) for q in questions for a in q["answers"]} - known
+    if missing:
+        raise SystemExit(f"Answers not found in data/manuals: {sorted(missing)}\nSee docs/manuals.md")
     print(f"{len(questions)} questions, {len(r.chunks)} chunks")
     for k in (1, 3, 5):
         print(f"Recall@{k}: {recall_at(k, r, questions):.2f}")
+    print("\nNot found in the top 5:")
+    for q in questions:
+        if first_hit(r, q, 5) is None:
+            print("-", q["question"])

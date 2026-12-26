@@ -65,7 +65,7 @@ tool wear.
 |---|---|
 | 422 | Invalid reading |
 | 502 | The LLM request failed |
-| 503 | No trained model yet |
+| 503 | No trained model or no manuals yet |
 
 ## Settings
 
@@ -77,6 +77,9 @@ tool wear.
 - The model and manuals are loaded once. Restart the API after changing either.
 - An LLM reply in an unexpected format causes a 500 error instead of a 502.
 - Nothing checks that the LLM's citations are correct.
+- Diagnoses often cite off-topic pages. The query is a fixed list of words per driver, and the
+  Energy Department guide also covers boilers, pumps and cooling towers.
+- PDF text is saved in `data/manuals/.cache/`, so only the first load is slow.
 - PDF chunks are cut by length, so a section can be split mid-sentence.
 - There is no login or rate limit. Add a rate limit before a public demo with a paid LLM.
 - `joblib` files can run code when loaded. Only load models you trained yourself.

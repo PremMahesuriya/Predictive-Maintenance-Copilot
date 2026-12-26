@@ -6,7 +6,7 @@ notes and resume lines.
 | Phase | Status |
 |---|---|
 | 1. ML model | Nearly done: exploration notebook left |
-| 2. Real manuals | **Next** |
+| 2. Real manuals | **In progress** |
 | 3. Better search | Not started |
 | 4. LLM reports | Not started (basic code exists) |
 | 5. Dashboard | Not started |
@@ -24,11 +24,15 @@ notes and resume lines.
 
 ## Phase 2: Real manuals
 
-- [ ] Shortlist 5 to 10 public manuals on milling, spindles, coolant and tool wear
-- [ ] Check and record the terms of each one
-- [ ] Remove `sample_guide.md` and update the tests that use it
-- [ ] Write 50 questions with the correct file and section
-- [ ] Measure Recall@1, @3 and @5 with TF-IDF
+- [x] Shortlist 5 to 10 public manuals ([list](manuals.md))
+- [ ] Finish checking the terms (only the textbook is left)
+- [x] Add the Army and Energy Department manuals
+- [ ] Add the two OSHA manuals and the textbook (save by hand)
+- [x] Move `sample_guide.md` into the test files
+- [x] Draft 50 questions with the correct pages
+- [ ] Check the questions by hand
+- [x] Measure Recall@1, @3 and @5 with TF-IDF: 0.34, 0.56, 0.60
+- [ ] Measure again once all six manuals are in
 
 **Done when:** the baseline table is in the README.
 
@@ -38,6 +42,7 @@ Needs Phase 2, because without real questions there is nothing to compare.
 
 - [ ] Run PostgreSQL with pgvector
 - [ ] Add embeddings
+- [ ] Write better search queries from the drivers, and check them on real diagnoses
 - [ ] Combine keyword and embedding results with RRF
 - [ ] Compare all three methods on the same 50 questions
 

@@ -1,6 +1,50 @@
-{"question": "When should I change the cutting tool?", "source": "sample_guide.md", "section": "Tool wear and replacement"}
-{"question": "What if torque is high and the tool is already worn?", "source": "sample_guide.md", "section": "Overstrain with a worn tool"}
-{"question": "Machine runs hot at low speed, what do I check?", "source": "sample_guide.md", "section": "Heat dissipation and cooling"}
-{"question": "Spindle power is too low, which parts should I inspect?", "source": "sample_guide.md", "section": "Spindle drive power out of range"}
-{"question": "How do I check a faulty sensor reading?", "source": "sample_guide.md", "section": "Sensor checks"}
-{"question": "What must be done before opening the machine for repair?", "source": "sample_guide.md", "section": "Safe shutdown before maintenance"}
+{"question": "My cutter is wearing out much too fast. Could the speed be wrong?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_milling.pdf", "section": "page 45"}]}
+{"question": "Why does a blunt cutter make the machine draw more power?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_milling.pdf", "section": "page 46"}]}
+{"question": "What should I do with cutters that have lost their edge?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_machine_tools.pdf", "section": "page 229"}, {"source": "army_milling.pdf", "section": "page 46"}]}
+{"question": "How should milling cutters be stored?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_milling.pdf", "section": "page 46"}]}
+{"question": "What happens if a milling cutter turns the wrong way?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_machine_tools.pdf", "section": "page 200"}, {"source": "army_milling.pdf", "section": "page 22"}, {"source": "army_milling.pdf", "section": "page 46"}]}
+{"question": "How soon should a cutter be resharpened?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 229"}]}
+{"question": "Should I use coolant when grinding high speed steel tools?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 229"}]}
+{"question": "Why does my freshly ground plain milling cutter go blunt so quickly?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 89"}]}
+{"question": "How does cutting oil make a milling cutter last longer?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 187"}, {"source": "army_machine_tools.pdf", "section": "page 200"}, {"source": "army_milling.pdf", "section": "page 23"}, {"source": "army_milling.pdf", "section": "page 46"}]}
+{"question": "Which materials are normally milled without coolant?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 200"}, {"source": "army_milling.pdf", "section": "page 23"}]}
+{"question": "Where should the coolant be aimed when milling?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 200"}, {"source": "army_milling.pdf", "section": "page 23"}]}
+{"question": "Which type of coolant is best at carrying heat away?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 200"}]}
+{"question": "There is a squeaking, scraping noise while milling. What does it mean?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 22"}]}
+{"question": "The milling machine is chattering. Should I change the speed or the feed?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 22"}, {"source": "army_milling.pdf", "section": "page 35"}]}
+{"question": "What faults can make a mill vibrate while cutting?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 22"}, {"source": "army_milling.pdf", "section": "page 34"}, {"source": "army_milling.pdf", "section": "page 35"}]}
+{"question": "Dirt has got into the spindle taper. What problem does it cause and how do I fix it?", "answers": [{"source": "army_milling.pdf", "section": "page 34"}]}
+{"question": "The slide ways are stiff and hard to move. What should I do?", "answers": [{"source": "army_milling.pdf", "section": "page 34"}]}
+{"question": "The grooves in the drive pulleys are worn. What is the fix?", "answers": [{"source": "army_milling.pdf", "section": "page 35"}]}
+{"question": "Holes are coming out at an angle on the milling machine. Why?", "answers": [{"source": "army_milling.pdf", "section": "page 35"}]}
+{"question": "How much end play is acceptable in the spindle bearings?", "answers": [{"source": "army_milling.pdf", "section": "page 35"}]}
+{"question": "How do I work out spindle rpm from cutting speed and cutter diameter?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 198"}, {"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 20"}, {"source": "army_milling.pdf", "section": "page 21"}]}
+{"question": "How much faster can I run carbide-tipped milling cutters?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 198"}, {"source": "army_milling.pdf", "section": "page 20"}]}
+{"question": "Can I run the cutter faster if I use plenty of cutting oil?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 198"}, {"source": "army_milling.pdf", "section": "page 20"}]}
+{"question": "Why should I avoid heavy cuts with a small end mill?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 21"}]}
+{"question": "What limits how heavy a cut a milling machine can take?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 199"}, {"source": "army_milling.pdf", "section": "page 21"}]}
+{"question": "The drill is making a high-pitched noise. What is wrong?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 67"}]}
+{"question": "What does a rumbling sound during drilling mean?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 67"}]}
+{"question": "How is the milling machine spindle kept oiled?", "answers": [{"source": "army_milling.pdf", "section": "page 5"}]}
+{"question": "Is it safe to oil a machine while it is running?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 15"}]}
+{"question": "What must I do about the electricity supply before repairing a machine?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 15"}, {"source": "doe_om_ch9.pdf", "section": "page 1"}, {"source": "doe_om_ch9.pdf", "section": "page 2"}, {"source": "doe_om_ch9.pdf", "section": "page 100"}, {"source": "doe_om_ch9.pdf", "section": "page 114"}]}
+{"question": "Who is allowed to take off someone's lock and tag?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 2"}]}
+{"question": "What should a warning tag on a locked-out machine say?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 2"}]}
+{"question": "Which part is most often to blame when an electric motor fails?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 113"}]}
+{"question": "What makes an electric motor run too hot?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 113"}, {"source": "doe_om_ch9.pdf", "section": "page 114"}, {"source": "doe_om_ch9.pdf", "section": "page 116"}, {"source": "doe_om_ch9.pdf", "section": "page 118"}]}
+{"question": "Does dust on a motor matter?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 113"}, {"source": "doe_om_ch9.pdf", "section": "page 114"}, {"source": "doe_om_ch9.pdf", "section": "page 116"}, {"source": "doe_om_ch9.pdf", "section": "page 117"}, {"source": "doe_om_ch9.pdf", "section": "page 118"}]}
+{"question": "Can too much grease harm a motor?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 117"}]}
+{"question": "How does running hot affect the life of motor insulation?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 117"}]}
+{"question": "What damage is caused when a motor and the machine it drives are out of line?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 117"}]}
+{"question": "How can I spot a failing motor bearing early?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 5"}, {"source": "doe_om_ch6.pdf", "section": "page 27"}, {"source": "doe_om_ch9.pdf", "section": "page 113"}, {"source": "doe_om_ch9.pdf", "section": "page 114"}, {"source": "doe_om_ch9.pdf", "section": "page 118"}]}
+{"question": "How often should I check the tension of drive belts?", "answers": [{"source": "doe_om_ch9.pdf", "section": "page 91"}, {"source": "doe_om_ch9.pdf", "section": "page 94"}]}
+{"question": "Which machine faults can vibration analysis find?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 27"}, {"source": "doe_om_ch6.pdf", "section": "page 28"}, {"source": "doe_om_ch9.pdf", "section": "page 91"}]}
+{"question": "What can a thermal camera show on motors and rotating machines?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 4"}, {"source": "doe_om_ch6.pdf", "section": "page 5"}, {"source": "doe_om_ch9.pdf", "section": "page 114"}]}
+{"question": "There is water in the lubricating oil. Where could it have come from?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 13"}]}
+{"question": "Where on the machine should an oil sample be taken?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 12"}]}
+{"question": "What do metal particles in the oil tell me?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 12"}, {"source": "doe_om_ch6.pdf", "section": "page 13"}, {"source": "doe_om_ch6.pdf", "section": "page 15"}]}
+{"question": "Which test shows that oil has turned acidic?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 15"}]}
+{"question": "Which test finds damaged insulation in motor windings?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 30"}]}
+{"question": "Is there an exact vibration level at which a machine will fail?", "answers": [{"source": "doe_om_ch6.pdf", "section": "page 26"}]}
+{"question": "How should I look after a drilling machine when I finish using it?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 48"}]}
+{"question": "What eye protection is needed in a machine shop?", "answers": [{"source": "army_machine_tools.pdf", "section": "page 14"}, {"source": "army_machine_tools.pdf", "section": "page 15"}]}
