@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .config import DASHBOARD, METRICS_FILE, MODEL_FILE
-from .manuals import describe
+from .manuals import about_mills, describe
 from .predict import Predictor
 from .rag import Retriever
 from .report import build_queries, llm_ready, searchable, write_report
@@ -89,7 +89,7 @@ def diagnose(reading: Reading):
         manuals = retriever()
     except ValueError as e:
         raise HTTPException(503, "No manuals yet. See docs/manuals.md") from e
-    hits = manuals.search_many(queries)
+    hits = manuals.search_many(queries, allowed=about_mills)
     try:
         report = write_report(result, hits)
     except httpx.HTTPError as e:

@@ -43,7 +43,8 @@ Needs Phase 2, because without real questions there is nothing to compare.
 - [ ] Store the vectors in PostgreSQL with pgvector
 - [x] Add embeddings (0.88 Recall@5)
 - [x] Write better search queries from the drivers, and check them on real diagnoses
-- [ ] Review the page list for heat failures by hand (`eval/diagnoses.json`)
+- [x] Give heat failures fitting pages
+- [ ] Review the page list by hand (`eval/diagnoses.json`)
 - [x] Combine keyword and embedding results with RRF
 - [x] Compare all three methods on the same 50 questions: embedding wins
 

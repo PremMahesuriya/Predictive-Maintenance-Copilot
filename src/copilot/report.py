@@ -3,9 +3,9 @@ import os
 
 import httpx
 
-# One search per SHAP driver. Each names the machine, because the manuals also cover other equipment.
+# One search per SHAP driver. manuals.MILL_PAGES keeps them to pages about mills and their motors.
 SEARCHES = {
-    "air_temperature": "keeping a milling machine motor cool in a hot workshop",
+    "air_temperature": "motor overheating in a hot room, keep the motor clean and cool",
     "process_temperature": "using coolant to cool the cutter and workpiece while milling",
     "temp_diff": "using coolant to remove heat while milling",
     "rotational_speed": "choosing the right spindle speed for a milling cutter",

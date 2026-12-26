@@ -31,7 +31,7 @@ If the probability is below the threshold, `/diagnose` stops after SHAP and retu
 | `report.py` | Turn drivers into a query; write the report |
 | `eval_rag.py` | Recall@1, @3 and @5 for three search methods |
 | `eval_diagnosis.py` | Whether diagnoses cite pages about the right problem |
-| `manuals.py` | Titles and web links of the manuals |
+| `manuals.py` | Titles and web links of the manuals, and which pages are about mills |
 | `api.py` | HTTP endpoints, input checks, and the built dashboard |
 | `dashboard/` | React page, built with Vite |
 

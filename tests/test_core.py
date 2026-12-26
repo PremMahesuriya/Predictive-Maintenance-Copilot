@@ -55,7 +55,7 @@ def test_diagnose_cites_sources(client):
     assert body["prediction"]["failure_expected"] and body["sources"] and "[1]" in body["report"]
     assert 0 < body["prediction"]["threshold"] < 1 and body["written_by"] == "template"
     first = body["sources"][0]
-    assert first["excerpt"] in first["text"] and first["cause"] in data.FEATURES
+    assert first["excerpt"] and first["cause"] in data.FEATURES
 
 
 def test_missing_manuals_give_a_clear_error(client, tmp_path, monkeypatch):
@@ -172,3 +172,25 @@ def test_excerpt_skips_half_sentences_and_fits_the_query():
 def test_health_reports_test_scores(client):
     body = client.get("/health").json()
     assert body["model_ready"] and 0 <= body["test_scores"]["recall"] <= 1
+
+
+def test_diagnosis_uses_only_pages_about_mills():
+    from copilot.manuals import about_mills
+    assert about_mills(rag.Chunk("army_machine_tools.pdf", "page 200", ""))
+    assert not about_mills(rag.Chunk("army_machine_tools.pdf", "page 88", ""))  # grinding machines
+    assert about_mills(rag.Chunk("my_own_notes.md", "Coolant", ""))
+
+
+def test_search_can_leave_out_sections():
+    r, query = Retriever(MANUALS), "coolant flow fan airflow sensor cable"
+    best = r.search_many([query])[0][0].section
+    found = [c.section for c, *_ in r.search_many([query], allowed=lambda c: c.section != best)]
+    assert found and best not in found
+
+
+def test_excerpt_reads_checklists_and_skips_captions():
+    r = Retriever(MANUALS)
+    checks = rag.Chunk("m", "page 1", "Use the list below. Check mountings and secure them all X Keep the coolant clean at all times X Check bearings for wear X Done")
+    assert r.excerpt(checks, "coolant", 1) == "Keep the coolant clean at all times."
+    figure = rag.Chunk("m", "page 1", "Half a. FIGURE 3 SHOWS THE COOLANT PUMP. (3) Direct the coolant at the cutter teeth. The end")
+    assert r.excerpt(figure, "coolant", 1) == "Direct the coolant at the cutter teeth."

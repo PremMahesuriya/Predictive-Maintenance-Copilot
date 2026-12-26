@@ -46,6 +46,7 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | The dashboard centres on a drawing of the machine | The first version looked like a plain form; the drawing shows where the problem is |
 | The API loads the model and manuals at start-up | The first diagnosis no longer waits for them |
 | One search per SHAP driver | A single merged query returned vague pages |
+| Diagnoses search only pages about mills and their motors | Heat failures were getting advice for grinders and drills |
 | LLM is optional | The project runs without a key |
 | Dataset and model stay out of Git | Both can be recreated with the README commands |
 
@@ -61,8 +62,10 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
   choose a model. Don't tune against it.
 - Running `train.py` replaces the tuned model.
 - Restart the API after retraining or changing manuals.
-- The diagnosis searches were adjusted twice while looking at `eval/diagnoses.json`, so that score is
-  a little optimistic. Heat failures score 0 there because the cited coolant pages aren't listed.
+- The diagnosis searches were adjusted three times while looking at `eval/diagnoses.json`, so that
+  score is optimistic. Don't change the page list to raise it.
+- `MILL_PAGES` in `manuals.py` lists page ranges by hand. A new manual is searched in full until its
+  pages are added there.
 - The Army manuals disagree with themselves on chatter: one page says lower the speed, another says
   raise it. Reports should show both sources.
 - Changing the manuals changes Recall@k, so measure every method on the same set.
@@ -79,3 +82,4 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | 2026-12-26 | First real manuals and 50 questions added; search baseline measured |
 | 2026-12-26 | Embedding and hybrid search added; diagnoses now search per driver |
 | 2026-12-26 | React dashboard built, then redesigned |
+| 2026-12-26 | Diagnoses limited to pages about mills; heat failures now get fitting pages |

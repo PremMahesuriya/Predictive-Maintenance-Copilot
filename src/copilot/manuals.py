@@ -10,6 +10,19 @@ MANUALS = {
     "doe_om_ch9.pdf": ("O&M Best Practices, chapter 9 (US Energy Department, 2010)", FEMP + "OM_9.pdf"),
 }
 
+# Pages about milling machines and their motors, taken from each manual's own chapter headings.
+# The other chapters cover drills, grinders, lathes, boilers, cooling towers and so on, and their
+# advice can be wrong for a mill. Manuals not named here are used in full.
+MILL_PAGES = {
+    "army_machine_tools.pdf": range(180, 232),  # chapters 8 and 9, milling
+    "doe_om_ch9.pdf": range(109, 119),  # section 9.10, motors, without its reference list
+}
+
+
+def about_mills(chunk):
+    pages = MILL_PAGES.get(chunk.source)
+    return pages is None or int(chunk.section.removeprefix("page ")) in pages
+
 
 def describe(chunk):
     title, url = MANUALS.get(chunk.source, (chunk.source, None))

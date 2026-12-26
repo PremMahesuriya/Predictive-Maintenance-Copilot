@@ -19,6 +19,10 @@ from .config import EMBEDDING_DIR, MANUALS
 
 logging.getLogger("pypdf").setLevel(logging.ERROR)  # hide long font warnings; the text reads fine
 
+# A sentence ends at its full stop (figure captions are in capitals), at a bullet, or at the
+# "X" that marks how often a checklist item is due.
+SENTENCE_END = re.compile(r"(?:(?<=[a-z0-9)][.!?])|(?<=[A-Z]{2}[.!?]))\s+(?=[A-Z(])|\s•\s|\sX\s(?=[A-Z])")
+
 
 @dataclass
 class Chunk:
@@ -136,10 +140,11 @@ class Retriever:
     def search(self, query, k=3):
         return [(self.chunks[i], s) for i, s in self.rank(query, k)]
 
-    def search_many(self, queries, k=3):
+    def search_many(self, queries, k=3, allowed=lambda chunk: True):
         """Take the best new page for each query in turn, so that every query is represented.
         Returns (chunk, score, position of the query that found it)."""
-        lists = [[(c, s, n) for c, s in self.search(q, 20)] for n, q in enumerate(queries)]
+        lists = [[(c, s, n) for c, s in self.search(q, len(self.chunks)) if allowed(c)][:20]
+                 for n, q in enumerate(queries)]
         found, pages = [], set()
         for round_ in zip_longest(*lists):
             for chunk, s, n in filter(None, round_):
@@ -151,11 +156,12 @@ class Retriever:
     def excerpt(self, chunk, query, length=2):
         """The sentences in a chunk that fit the query best. Chunks are cut by length, so the
         first and last pieces are often half sentences and are left out when possible."""
-        parts = re.split(r"(?<=[a-z0-9)][.!?])\s+(?=[A-Z(])", chunk.text)
-        whole = [p for p in parts[1:-1] if len(p) > 25] or parts
+        parts = [re.sub(r"^\(\w\)\s+", "", p.strip()) for p in SENTENCE_END.split(chunk.text)]
+        whole = [p for p in parts[1:-1] if len(p) > 25 and not p.isupper()] or parts  # no captions
+        whole = [p if p[-1:] in ".!?:" else p + "." for p in whole]
         spans = [" ".join(whole[i:i + length]) for i in range(max(len(whole) - length + 1, 1))]
         if self.method == "keyword":
             fit = (self.vec.transform(spans) @ self.vec.transform([query]).T).toarray().ravel()
         else:
             fit = self.embedder.passages(spans) @ self.embedder.query(query)
-        return re.sub(r"^\(\w\)\s+", "", spans[int(fit.argmax())])  # drop a list number such as (4)
+        return spans[int(fit.argmax())]

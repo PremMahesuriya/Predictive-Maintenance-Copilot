@@ -88,10 +88,14 @@ For diagnoses, 243 real training failures were checked against a list of fitting
 | | At least one fitting page | Share of cited pages that fit |
 |---|---|---|
 | Phase 2 | 0.32 | 0.11 |
-| Now | 0.68 | 0.47 |
+| One embedding search per reason | 0.68 | 0.47 |
+| Only pages about mills and their motors | 1.00 | 0.59 |
+| Room temperature search pointed at the motor | 1.00 | 0.69 |
 
-Heat failures score 0 by that list. The pages cited are about coolant and overheating, but they
-were not on the list, which was fixed before the test and left unchanged.
+Heat failures (78 of the 243) rose from 0 to 1.00, because the search no longer returns pages about
+grinders, drills or cooling towers. The page list was fixed before the test and left unchanged.
+The searches were adjusted on these same failures, so expect lower scores on new ones. "Fitting"
+means the page covers the problem, not that following it would have prevented the failure.
 
 ## Documents
 

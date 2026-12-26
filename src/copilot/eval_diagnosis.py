@@ -11,6 +11,7 @@ import pandas as pd
 
 from .config import DATA_CSV, ROOT
 from .data import FEATURES, clean_columns, load
+from .manuals import about_mills
 from .predict import Predictor
 from .rag import Retriever
 from .report import build_queries
@@ -52,5 +53,5 @@ if __name__ == "__main__":
     cases = Counter(failures(Predictor()))
     retriever = Retriever(method="embedding")
     for kind, s in score(cases, lambda d: retriever.search_many(
-            build_queries({"drivers": [{"feature": f} for f in d]}))).items():
+            build_queries({"drivers": [{"feature": f} for f in d]}), allowed=about_mills)).items():
         print(f"{kind}: {s['failures']:3} failures, right page in top 3: {s['hit']:.2f}, pages that fit: {s['fit']:.2f}")
