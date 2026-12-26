@@ -26,7 +26,7 @@ If the probability is below the threshold, `/diagnose` stops after SHAP and retu
 | `data.py` | Download data, clean names, build features |
 | `train.py` | Quick comparison of three untuned models |
 | `tune.py` | Cross-validated tuning; produces the reported model |
-| `predict.py` | Probability and SHAP drivers |
+| `predict.py` | Probability, SHAP drivers, and whether each is low or high |
 | `rag.py` | Split manuals into chunks and search them |
 | `report.py` | Turn drivers into a query; write the report |
 | `eval_rag.py` | Recall@1, @3 and @5 for three search methods |
@@ -71,7 +71,7 @@ tool wear.
 |---|---|
 | `GET /health` | `model_ready` and the model's test scores |
 | `POST /predict` | Model name, probability, threshold, `failure_expected`, drivers |
-| `POST /diagnose` | The prediction, a report, who wrote it (`llm` or `template`), and its sources, each with the reading it was found for |
+| `POST /diagnose` | The prediction, a report, who wrote it (`llm` or `template`), and its sources, each with the readings it was found for |
 | `GET /` | The dashboard, if it has been built |
 
 | Status | Meaning |

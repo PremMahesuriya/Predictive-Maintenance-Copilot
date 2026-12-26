@@ -63,10 +63,11 @@ export function percent(p) {
   return `${(p * 100).toFixed(1)}%`
 }
 
-export function describeDriver({ feature, value }) {
+export function describeDriver({ feature, value, side }) {
   const [label, unit] = NAMES[feature] ?? [feature, '']
   if (feature === 'type') return { label, reading: Object.values(TYPES)[value] ?? String(value) }
-  return { label, reading: `${value.toLocaleString('en', { maximumFractionDigits: 1 })} ${unit}` }
+  const reading = `${value.toLocaleString('en', { maximumFractionDigits: 1 })} ${unit}`
+  return { label, reading: side ? `${reading}, on the ${side} side` : reading }
 }
 
 // Passages are cut by length, so they can start or end in the middle of a sentence.

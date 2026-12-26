@@ -55,7 +55,7 @@ def test_diagnose_cites_sources(client):
     assert body["prediction"]["failure_expected"] and body["sources"] and "[1]" in body["report"]
     assert 0 < body["prediction"]["threshold"] < 1 and body["written_by"] == "template"
     first = body["sources"][0]
-    assert first["excerpt"] and first["cause"] in data.FEATURES
+    assert first["excerpt"] and set(first["causes"]) <= set(data.FEATURES) and first["causes"]
 
 
 def test_missing_manuals_give_a_clear_error(client, tmp_path, monkeypatch):
@@ -141,15 +141,22 @@ def test_embedding_and_hybrid_find_what_keywords_miss(tmp_path):
 
 
 def test_every_query_gets_a_page():
-    found = Retriever(MANUALS).search_many(["coolant flow fan airflow", "sensor cable connector"], 2)
-    assert [(c.section, n) for c, _, n in found] == [("Heat dissipation and cooling", 0), ("Sensor checks", 1)]
+    found = Retriever(MANUALS).search_many(["coolant flow fan airflow", "sensor cable connector"])
+    assert [(c.section, n) for c, _, n in found] == [("Heat dissipation and cooling", [0]), ("Sensor checks", [1])]
 
 
 def test_queries_follow_the_drivers():
-    ask = lambda *names: build_queries({"drivers": [{"feature": n} for n in names]})
+    ask = lambda *names: build_queries({"drivers": [{"feature": n, "side": predict.side(n, 0)} for n in names]})
     assert "coolant" in ask("temp_diff", "type")[0] and len(ask("temp_diff", "type")) == 1
     assert ask("type") == [DEFAULT_SEARCH]
     assert all(ask(f) != [DEFAULT_SEARCH] for f in data.FEATURES if f != "type")
+
+
+def test_low_and_high_readings_get_different_searches():
+    ask = lambda feature, value: build_queries({"drivers": [{"feature": feature, "side": predict.side(feature, value)}]})
+    for feature, low, high in (("torque", 10, 65), ("rotational_speed", 1300, 2500), ("power_w", 3000, 9500)):
+        assert ask(feature, low) != ask(feature, high)
+    assert "reduce feed" in ask("torque", 65)[0] and "reduce feed" not in ask("torque", 10)[0]
 
 
 def test_short_pdf_leftovers_are_skipped(tmp_path, monkeypatch):
@@ -194,3 +201,8 @@ def test_excerpt_reads_checklists_and_skips_captions():
     assert r.excerpt(checks, "coolant", 1) == "Keep the coolant clean at all times."
     figure = rag.Chunk("m", "page 1", "Half a. FIGURE 3 SHOWS THE COOLANT PUMP. (3) Direct the coolant at the cutter teeth. The end")
     assert r.excerpt(figure, "coolant", 1) == "Direct the coolant at the cutter teeth."
+
+
+def test_reasons_can_share_a_passage():
+    found = Retriever(MANUALS).search_many(["coolant flow", "sensor cable connector", "coolant flow and fan airflow"])
+    assert [n for *_, n in found] == [[0, 2], [1]]

@@ -84,7 +84,7 @@ def diagnose(reading: Reading):
     if not result["failure_expected"]:
         return {"prediction": result, "report": "No failure expected.",
                 "written_by": "template", "sources": []}
-    queries, causes = build_queries(result), searchable(result) or [None]
+    queries, causes = build_queries(result), searchable(result)
     try:
         manuals = retriever()
     except ValueError as e:
@@ -95,8 +95,8 @@ def diagnose(reading: Reading):
     except httpx.HTTPError as e:
         raise HTTPException(502, "The LLM request failed") from e
     return {"prediction": result, "report": report, "written_by": "llm" if llm_ready() else "template",
-            "sources": [{"id": i, "score": round(s, 3), "cause": causes[n], **describe(c),
-                         "excerpt": manuals.excerpt(c, queries[n])} for i, (c, s, n) in enumerate(hits, 1)]}
+            "sources": [{"id": i, "score": round(s, 3), "causes": [causes[n] for n in found if causes], **describe(c),
+                         "excerpt": manuals.excerpt(c, queries[found[0]])} for i, (c, s, found) in enumerate(hits, 1)]}
 
 
 if DASHBOARD.exists():  # made by "npm run build"; last, so that it can't hide the API routes

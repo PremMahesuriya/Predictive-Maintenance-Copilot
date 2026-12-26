@@ -15,6 +15,7 @@ MANUALS = {
 # advice can be wrong for a mill. Manuals not named here are used in full.
 MILL_PAGES = {
     "army_machine_tools.pdf": range(180, 232),  # chapters 8 and 9, milling
+    "army_milling.pdf": range(1, 47),  # all of it, except the exercises at the end
     "doe_om_ch9.pdf": range(109, 119),  # section 9.10, motors, without its reference list
 }
 

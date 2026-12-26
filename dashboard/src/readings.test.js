@@ -29,7 +29,8 @@ test('never claims certainty', () => {
 
 test('drivers have plain names', () => {
   assert.deepEqual(describeDriver({ feature: 'strain', value: 14950 }), { label: 'Tool strain', reading: '14,950 min·Nm' })
-  assert.equal(describeDriver({ feature: 'type', value: 0 }).reading, 'Low')
+  assert.equal(describeDriver({ feature: 'torque', value: 12, side: 'low' }).reading, '12 Nm, on the low side')
+  assert.equal(describeDriver({ feature: 'type', value: 0, side: null }).reading, 'Low')
 })
 
 test('only real sources become links', () => {

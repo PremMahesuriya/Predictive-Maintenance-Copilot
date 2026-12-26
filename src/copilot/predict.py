@@ -7,6 +7,17 @@ import shap
 from .config import MODEL_FILE
 from .data import FEATURES, add_features
 
+# Middle value of each reading among the training rows without a failure
+MIDDLE = {"air_temperature": 300.0, "process_temperature": 310.0, "rotational_speed": 1507.0, "torque": 39.8,
+          "tool_wear": 106.0, "temp_diff": 9.8, "power_w": 6244.0, "strain": 3948.0}
+
+
+def side(feature, value):
+    """Whether a reading is low or high. The same reading can call for opposite advice."""
+    if feature not in MIDDLE:
+        return None
+    return "low" if value < MIDDLE[feature] else "high"
+
 
 class Predictor:
     def __init__(self, path=MODEL_FILE):
@@ -27,5 +38,6 @@ class Predictor:
             "threshold": round(self.bundle["threshold"], 4),
             "failure_expected": prob >= self.bundle["threshold"],
             "drivers": [{"feature": FEATURES[i], "value": round(float(x.iloc[0, i]), 2),
+                         "side": side(FEATURES[i], float(x.iloc[0, i])),
                          "impact": round(float(row[i]), 4)} for i in order if row[i] > 0],
         }

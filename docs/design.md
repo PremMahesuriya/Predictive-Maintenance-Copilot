@@ -59,6 +59,8 @@ all on one page.
   raised the risk, up to three.
 - Use plain names: `strain` is "Tool strain", `temp_diff` is "Temperature gap", `power_w` is
   "Spindle power".
+- Say whether each reading is on the low or the high side, because the advice differs.
+- If two reasons lead to the same page, show the passage once and link to it from the second.
 - Put each manual passage beside the reason it was found for. Show the sentences that fit best;
   "Show more" opens the whole passage.
 - With an LLM, show its report first; selecting `[1]` moves to source 1.

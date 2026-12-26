@@ -10,7 +10,6 @@ import logging
 import os
 import re
 from dataclasses import dataclass
-from itertools import zip_longest
 
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -140,18 +139,16 @@ class Retriever:
     def search(self, query, k=3):
         return [(self.chunks[i], s) for i, s in self.rank(query, k)]
 
-    def search_many(self, queries, k=3, allowed=lambda chunk: True):
-        """Take the best new page for each query in turn, so that every query is represented.
-        Returns (chunk, score, position of the query that found it)."""
-        lists = [[(c, s, n) for c, s in self.search(q, len(self.chunks)) if allowed(c)][:20]
-                 for n, q in enumerate(queries)]
-        found, pages = [], set()
-        for round_ in zip_longest(*lists):
-            for chunk, s, n in filter(None, round_):
-                if (chunk.source, chunk.section) not in pages:
-                    pages.add((chunk.source, chunk.section))
-                    found.append((chunk, s, n))
-        return found[:k]
+    def search_many(self, queries, allowed=lambda chunk: True):
+        """The best passage for each query. Queries that lead to the same page share one passage.
+        Returns [chunk, score, positions of the queries that found it]."""
+        found = {}
+        for n, query in enumerate(queries):
+            best = next(((c, s) for c, s in self.search(query, len(self.chunks)) if allowed(c)), None)
+            if best:
+                page = (best[0].source, best[0].section)
+                found.setdefault(page, [*best, []])[2].append(n)
+        return list(found.values())
 
     def excerpt(self, chunk, query, length=2):
         """The sentences in a chunk that fit the query best. Chunks are cut by length, so the

@@ -8,9 +8,12 @@ SEARCHES = {
     "air_temperature": "motor overheating in a hot room, keep the motor clean and cool",
     "process_temperature": "using coolant to cool the cutter and workpiece while milling",
     "temp_diff": "using coolant to remove heat while milling",
-    "rotational_speed": "choosing the right spindle speed for a milling cutter",
-    "torque": "cutting force too high, reduce feed and depth of cut when milling",
-    "power_w": "milling machine power limits and motor overload",
+    "rotational_speed": {"low": "what to do when the cutting speed does not suit the cutter or workpiece",
+                         "high": "spindle speed too high, signs of overspeeding the cutter"},
+    "torque": {"low": "feed too light for the speed, overspeeding and underfeeding",
+               "high": "cutting force too high, reduce feed and depth of cut when milling"},
+    "power_w": {"low": "overspeeding and underfeeding, reduce the speed and increase the feed",
+                "high": "cut too heavy for the power of the milling machine, limit the feed and depth of cut"},
     "tool_wear": "worn milling cutter, when to sharpen or replace it",
     "strain": "worn milling cutter under heavy load, sharpen it or reduce the depth of cut",
 }
@@ -23,11 +26,13 @@ def searchable(prediction):
 
 
 def build_queries(prediction):
-    return [SEARCHES[f] for f in searchable(prediction)] or [DEFAULT_SEARCH]
+    found = [(SEARCHES[d["feature"]], d.get("side")) for d in prediction["drivers"] if d["feature"] in SEARCHES]
+    return [s[side] if isinstance(s, dict) else s for s, side in found] or [DEFAULT_SEARCH]
 
 
 def template(prediction, hits):
-    drivers = ", ".join(f"{d['feature']}={d['value']}" for d in prediction["drivers"])
+    drivers = ", ".join(f"{d['feature']}={d['value']}" + (f" ({d['side']})" if d.get("side") else "")
+                        for d in prediction["drivers"])
     lines = [f"Failure probability: {prediction['probability']:.1%}", f"Main drivers: {drivers}", "",
              "Relevant manual sections:"]
     lines += [f"[{i}] {c.section} ({c.source}): {c.text}" for i, (c, *_) in enumerate(hits, 1)]

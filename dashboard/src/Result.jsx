@@ -33,7 +33,7 @@ export function Verdict({ answer, checking }) {
 export function Causes({ result }) {
   const { prediction, sources, report, written_by: writtenBy } = result
   const largest = Math.max(...prediction.drivers.map((d) => d.impact))
-  const general = sources.filter((s) => !s.cause)
+  const general = sources.filter((s) => !s.causes.length)
   return (
     <section className="causes" aria-labelledby="causes-title">
       {writtenBy === 'llm' && (
@@ -52,7 +52,8 @@ export function Causes({ result }) {
       </p>
       {prediction.drivers.map((driver) => {
         const { label, reading } = describeDriver(driver)
-        const found = sources.filter((s) => s.cause === driver.feature)
+        const source = sources.find((s) => s.causes.includes(driver.feature))
+        const shared = source && source.causes[0] !== driver.feature
         return (
           <article key={driver.feature}>
             <div className="cause">
@@ -61,10 +62,16 @@ export function Causes({ result }) {
               <div className="effect" aria-hidden="true"><div style={{ width: `${(driver.impact / largest) * 100}%` }} /></div>
             </div>
             <div>
-              {found.map((s) => <Passage key={s.id} source={s} />)}
-              {!found.length && (
+              {source && !shared && <Passage source={source} />}
+              {shared && (
                 <p className="hint">
-                  {driver.feature === 'type' ? 'The manuals do not cover product grades.' : 'No separate passage was found for this reading.'}
+                  Same passage as for {describeDriver({ feature: source.causes[0], value: 0 }).label.toLowerCase()}:{' '}
+                  <a href={`#source-${source.id}`}>[{source.id}]</a>
+                </p>
+              )}
+              {!source && (
+                <p className="hint">
+                  {driver.feature === 'type' ? 'The manuals do not cover product grades.' : 'No passage was found for this reading.'}
                 </p>
               )}
             </div>

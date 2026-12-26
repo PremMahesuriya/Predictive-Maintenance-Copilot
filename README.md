@@ -91,9 +91,13 @@ For diagnoses, 243 real training failures were checked against a list of fitting
 | One embedding search per reason | 0.68 | 0.47 |
 | Only pages about mills and their motors | 1.00 | 0.59 |
 | Room temperature search pointed at the motor | 1.00 | 0.69 |
+| Separate advice for low and high readings, one passage per reason | 1.00 | 0.66 |
 
 Heat failures (78 of the 243) rose from 0 to 1.00, because the search no longer returns pages about
-grinders, drills or cooling towers. The page list was fixed before the test and left unchanged.
+grinders, drills or cooling towers. The last change lowered the score slightly and was kept: before it, 35 failures with low torque
+were told to reduce a cutting force that was already too low.
+
+The page list was fixed before the test and left unchanged.
 The searches were adjusted on these same failures, so expect lower scores on new ones. "Fitting"
 means the page covers the problem, not that following it would have prevented the failure.
 
