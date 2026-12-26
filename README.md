@@ -56,6 +56,33 @@ and save them in `data/manuals/` under the file names given there.
 
 **Demo scores are for testing only. Do not report them.**
 
+### Written reports (optional)
+
+Without this, a diagnosis shows the matching manual passages. With a language model, it starts with a
+short report that lists what to check. The setup below is free and runs on your own computer.
+
+1. Install [Ollama](https://ollama.com/download) and run `ollama pull granite4.1:3b` (2.1 GB).
+2. Copy `.env.example` to `.env`. No key is needed.
+3. Restart the API.
+
+The model sees one passage at a time and only picks the most useful sentence. The code writes the risk, the
+readings and the citation numbers. It also checks that every quote is in the passage, and shows the manual's
+own sentence if the model's wording adds or drops something. If the model fails, the warning and the
+passages still appear.
+
+Results for 30 reports with Granite 4.1 3B on a laptop with a 4 GB graphics card:
+
+| Check | Result |
+|---|---|
+| Quotes found in the cited passage (checked by code) | 45 of 45 |
+| Checks that tell the technician to do something (judged by an AI assistant, not yet by a person) | 28 of 45 |
+| Says "not covered" when given passages about other equipment | 3 of 6 |
+
+So the reports are faithful but basic: most checks repeat a manual sentence, and some are not useful advice.
+Earlier versions gave the model more freedom. It invented causes, cited passages that didn't exist
+and once suggested to "increase the power supply". A person still needs to review the 30 reports:
+fill in the `supported` column of `eval/reports.csv`, then run `python -m copilot.eval_reports score`.
+
 ## Model results (AI4I 2020)
 
 5-fold cross-validation repeated 3 times on the 80% training part:
@@ -73,6 +100,9 @@ Tuned Random Forest on the 20% test set: PR-AUC 0.901, F1 0.889, precision 0.966
 
 `copilot.train` and `copilot.tune` both write `models/model.joblib`, so the last one you run is
 the model the API uses.
+
+**Blind spot:** the model catches the heat, power and overstrain failures in its training data, but none
+of the 34 plain tool wear failures. A low score doesn't mean the tool is fine.
 
 ## Search results
 

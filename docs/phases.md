@@ -8,7 +8,7 @@ notes and resume lines.
 | 1. ML model | Nearly done: exploration notebook left |
 | 2. Real manuals | **In progress** |
 | 3. Better search | **Nearly done**: database left |
-| 4. LLM reports | Not started (basic code exists) |
+| 4. LLM reports | **Nearly done**: 30 reports to check by hand |
 | 5. Dashboard | **Nearly done**: user test left |
 | 6. Ship | Started: code and automatic tests are on GitHub |
 
@@ -53,9 +53,9 @@ Needs Phase 2, because without real questions there is nothing to compare.
 
 ## Phase 4: LLM reports
 
-- [ ] Choose a provider and test the connection
-- [ ] Return a 502 when the reply has an unexpected format
-- [ ] Check that every citation number exists in the sources
+- [x] Choose a provider and test the connection (Granite 4.1 3B in Ollama, on this computer)
+- [x] Keep the warning and passages when the LLM fails or replies in an unexpected format
+- [x] Check that every citation number exists in the sources
 - [ ] Check 30 reports by hand, including problems the manuals don't cover
 
 **Done when:** citation accuracy is in the README.

@@ -1,5 +1,6 @@
 """uvicorn copilot.api:app --app-dir src --reload   then open /docs"""
 import json
+import logging
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from threading import Lock, Thread
@@ -14,7 +15,7 @@ from .config import DASHBOARD, METRICS_FILE, MODEL_FILE
 from .manuals import about_mills, describe
 from .predict import Predictor
 from .rag import Retriever
-from .report import build_queries, llm_ready, searchable, write_report
+from .report import ReportError, build_queries, llm_ready, searchable, template, write_report
 
 loading = Lock()
 
@@ -83,20 +84,23 @@ def diagnose(reading: Reading):
     result = run(reading)
     if not result["failure_expected"]:
         return {"prediction": result, "report": "No failure expected.",
-                "written_by": "template", "sources": []}
+                "written_by": "template", "report_problem": None, "sources": []}
     queries, causes = build_queries(result), searchable(result)
     try:
         manuals = retriever()
     except ValueError as e:
         raise HTTPException(503, "No manuals yet. See docs/manuals.md") from e
     hits = manuals.search_many(queries, allowed=about_mills)
+    excerpts = [manuals.excerpt(c, queries[found[0]]) for c, _, found in hits]
+    written_by, problem = "llm" if llm_ready() else "template", None
     try:
-        report = write_report(result, hits)
-    except httpx.HTTPError as e:
-        raise HTTPException(502, "The LLM request failed") from e
-    return {"prediction": result, "report": report, "written_by": "llm" if llm_ready() else "template",
+        report = write_report(result, hits, excerpts)
+    except (httpx.HTTPError, ReportError) as e:  # a failed report must not hide the failure warning
+        logging.getLogger("uvicorn.error").warning("No LLM report: %s", e)
+        report, written_by, problem = template(result, hits), "template", "The written report is not available."
+    return {"prediction": result, "report": report, "written_by": written_by, "report_problem": problem,
             "sources": [{"id": i, "score": round(s, 3), "causes": [causes[n] for n in found if causes], **describe(c),
-                         "excerpt": manuals.excerpt(c, queries[found[0]])} for i, (c, s, found) in enumerate(hits, 1)]}
+                         "excerpt": excerpts[i - 1]} for i, (c, s, found) in enumerate(hits, 1)]}
 
 
 if DASHBOARD.exists():  # made by "npm run build"; last, so that it can't hide the API routes

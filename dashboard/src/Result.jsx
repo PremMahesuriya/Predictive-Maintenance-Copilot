@@ -31,7 +31,7 @@ export function Verdict({ answer, checking }) {
 }
 
 export function Causes({ result }) {
-  const { prediction, sources, report, written_by: writtenBy } = result
+  const { prediction, sources, report, written_by: writtenBy, report_problem: reportProblem } = result
   const largest = Math.max(...prediction.drivers.map((d) => d.impact))
   const general = sources.filter((s) => !s.causes.length)
   return (
@@ -39,11 +39,15 @@ export function Causes({ result }) {
       {writtenBy === 'llm' && (
         <div className="report">
           <h2>Report</h2>
+          <p className="hint">An AI model picked these checks from the passages below. Read the passages before acting.</p>
           <p>
             {splitCitations(report, sources.length).map((part, i) =>
               typeof part === 'number' ? <a key={i} href={`#source-${part}`}>[{part}]</a> : part)}
           </p>
         </div>
+      )}
+      {reportProblem && (
+        <p className="missing">{reportProblem} The prediction and the manual passages below are not affected.</p>
       )}
       <h2 id="causes-title">What raised the risk, and what the manuals say</h2>
       <p className="hint">

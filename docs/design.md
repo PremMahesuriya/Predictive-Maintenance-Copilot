@@ -63,7 +63,7 @@ all on one page.
 - If two reasons lead to the same page, show the passage once and link to it from the second.
 - Put each manual passage beside the reason it was found for. Show the sentences that fit best;
   "Show more" opens the whole passage.
-- With an LLM, show its report first; selecting `[1]` moves to source 1.
+- With an LLM, show its report first, and say that an AI model picked the checks; selecting `[1]` moves to source 1.
 - In the drawing, mark only parts linked to a reason, and only when a failure is expected.
   Tool strain marks the cutter and the chuck, because it combines wear and torque.
 - Show the test scores on the page, including that the data is synthetic.
@@ -81,7 +81,7 @@ all on one page.
 | Readings changed | Result turns grey and asks for a new check |
 | Invalid input (422) | Message beside the field |
 | No model (503) | "The model isn't ready yet." |
-| LLM failed (502) | "The report couldn't be written. Try again." |
+| LLM failed | "The written report is not available." The result, reasons and passages stay |
 | No connection | "Can't reach the service." Keep the entered values |
 
 ## Style

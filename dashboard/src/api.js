@@ -23,7 +23,6 @@ export async function diagnose(readings) {
         : "The model isn't ready yet. Run: python -m copilot.tune",
     }
   }
-  if (response.status === 502 && data) return { problem: "The report couldn't be written. Try again." }
   // Vite's development proxy answers 500 or 502 without JSON when FastAPI is not running.
   if (!data) return { problem: "Can't reach the service. Check that it is running, then try again." }
   return { problem: 'Something went wrong. Try again.' }

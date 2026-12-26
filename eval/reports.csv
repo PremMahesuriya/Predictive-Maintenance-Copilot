@@ -1,0 +1,354 @@
+﻿id,kind,covered,readings,report,passages,problem,claims,says_not_covered,supported
+1,hdf,yes,"Gap between process and air temperature: 8.4 K (low side)
+Rotational speed: 1369 rpm (low side)
+Torque: 60 Nm (high side)","Risk: a failure is expected, with an estimated chance of 96.4%.
+
+Readings that raised it: Gap between process and air temperature: 8.4 K (low side); Rotational speed: 1369 rpm (low side); Torque: 60 Nm (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] army_milling.pdf, page 21: Therefore, the correct amount of feed and depth of cut are interrelated, and in turn are dependent upon the rigidity and power of the machine. Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts.",,3,no,
+2,hdf,yes,"Gap between process and air temperature: 8.1 K (low side)
+Rotational speed: 1312 rpm (low side)
+Air temperature: 302.8 K (high side)","Risk: a failure is expected, with an estimated chance of 98.4%.
+
+Readings that raised it: Gap between process and air temperature: 8.1 K (low side); Rotational speed: 1312 rpm (low side); Air temperature: 302.8 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+3,hdf,yes,"Gap between process and air temperature: 7.7 K (low side)
+Rotational speed: 1329 rpm (low side)
+Air temperature: 302.5 K (high side)","Risk: a failure is expected, with an estimated chance of 99.0%.
+
+Readings that raised it: Gap between process and air temperature: 7.7 K (low side); Rotational speed: 1329 rpm (low side); Air temperature: 302.5 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+4,hdf,yes,"Gap between process and air temperature: 8.4 K (low side)
+Rotational speed: 1346 rpm (low side)
+Air temperature: 302.2 K (high side)","Risk: a failure is expected, with an estimated chance of 98.3%.
+
+Readings that raised it: Gap between process and air temperature: 8.4 K (low side); Rotational speed: 1346 rpm (low side); Air temperature: 302.2 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+5,hdf,yes,"Gap between process and air temperature: 7.8 K (low side)
+Rotational speed: 1326 rpm (low side)
+Air temperature: 302.5 K (high side)","Risk: a failure is expected, with an estimated chance of 97.7%.
+
+Readings that raised it: Gap between process and air temperature: 7.8 K (low side); Rotational speed: 1326 rpm (low side); Air temperature: 302.5 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+6,hdf,yes,"Gap between process and air temperature: 8 K (low side)
+Rotational speed: 1379 rpm (low side)
+Air temperature: 302.1 K (high side)","Risk: a failure is expected, with an estimated chance of 85.0%.
+
+Readings that raised it: Gap between process and air temperature: 8 K (low side); Rotational speed: 1379 rpm (low side); Air temperature: 302.1 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+7,hdf,yes,"Gap between process and air temperature: 7.8 K (low side)
+Rotational speed: 1351 rpm (low side)
+Air temperature: 302.4 K (high side)","Risk: a failure is expected, with an estimated chance of 98.7%.
+
+Readings that raised it: Gap between process and air temperature: 7.8 K (low side); Rotational speed: 1351 rpm (low side); Air temperature: 302.4 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+8,hdf,yes,"Gap between process and air temperature: 8.4 K (low side)
+Rotational speed: 1329 rpm (low side)
+Air temperature: 302.6 K (high side)","Risk: a failure is expected, with an estimated chance of 97.3%.
+
+Readings that raised it: Gap between process and air temperature: 8.4 K (low side); Rotational speed: 1329 rpm (low side); Air temperature: 302.6 K (high side).
+
+Checks:
+- The manual says: ""Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter."" [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]
+- The manual says: ""Cleaning Remove dust and dirt from motor to facilitate cooling."" [3]","[1] army_machine_tools.pdf, page 200: Method of Use The cutting oil or coolant should be directed by means of coolant drip can, pump system, or coolant mist mix to the point where the cutter contacts the workpiece. Regardless of method used, the cutting oil should be allowed to flow freely over the workpiece and cutter.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.
+
+[3] doe_om_ch9.pdf, page 118: Check terminal tightness Tighten connection terminals as necessary. Cleaning Remove dust and dirt from motor to facilitate cooling.",,3,no,
+9,pwf,yes,"Spindle power: 1661.36 W (low side)
+Torque: 5.6 Nm (low side)
+Rotational speed: 2833 rpm (high side)","Risk: a failure is expected, with an estimated chance of 94.6%.
+
+Readings that raised it: Spindle power: 1661.36 W (low side); Torque: 5.6 Nm (low side); Rotational speed: 2833 rpm (high side).
+
+Checks:
+- The manual says: ""If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased."" [2]","[1] army_milling.pdf, page 22: Most mistakes are made through overspeeding, underspeeding, and overfeeding. Overspeeding may be detected by the occurrence of a squeaking, scraping sound.
+
+[2] army_machine_tools.pdf, page 199: If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased. Too much cutter clearance. a poorly supported workpiece, or a badly worn machine gear are common causes of chattering.",,1,no,
+10,pwf,yes,"Spindle power: 1378.17 W (low side)
+Torque: 4.6 Nm (low side)
+Rotational speed: 2861 rpm (high side)","Risk: a failure is expected, with an estimated chance of 100.0%.
+
+Readings that raised it: Spindle power: 1378.17 W (low side); Torque: 4.6 Nm (low side); Rotational speed: 2861 rpm (high side).
+
+Checks:
+- The manual says: ""If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased."" [2]","[1] army_milling.pdf, page 22: Most mistakes are made through overspeeding, underspeeding, and overfeeding. Overspeeding may be detected by the occurrence of a squeaking, scraping sound.
+
+[2] army_machine_tools.pdf, page 199: If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased. Too much cutter clearance. a poorly supported workpiece, or a badly worn machine gear are common causes of chattering.",,1,no,
+11,pwf,yes,"Spindle power: 9030.15 W (high side)
+Torque: 59.8 Nm (high side)
+Tool strain (wear x torque): 10106.2 min Nm (high side)","Risk: a failure is expected, with an estimated chance of 96.6%.
+
+Readings that raised it: Spindle power: 9030.15 W (high side); Torque: 59.8 Nm (high side); Tool strain (wear x torque): 10106.2 min Nm (high side).
+
+Checks:
+- Keep the cutter sharp [2]","[1] army_milling.pdf, page 21: Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts. The feed and depth of cut also depend upon the type of milling cutter being used.
+
+[2] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.",,1,no,
+12,pwf,yes,"Spindle power: 9625.84 W (high side)
+Torque: 76.6 Nm (high side)
+Rotational speed: 1200 rpm (low side)","Risk: a failure is expected, with an estimated chance of 99.3%.
+
+Readings that raised it: Spindle power: 9625.84 W (high side); Torque: 76.6 Nm (high side); Rotational speed: 1200 rpm (low side).
+
+Checks:
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]","[1] army_milling.pdf, page 21: Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts. The feed and depth of cut also depend upon the type of milling cutter being used.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,1,no,
+13,pwf,yes,"Spindle power: 3470.1 W (low side)
+Torque: 13 Nm (low side)
+Rotational speed: 2549 rpm (high side)","Risk: a failure is expected, with an estimated chance of 96.8%.
+
+Readings that raised it: Spindle power: 3470.1 W (low side); Torque: 13 Nm (low side); Rotational speed: 2549 rpm (high side).
+
+Checks:
+- The manual says: ""If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased."" [2]","[1] army_milling.pdf, page 22: Most mistakes are made through overspeeding, underspeeding, and overfeeding. Overspeeding may be detected by the occurrence of a squeaking, scraping sound.
+
+[2] army_machine_tools.pdf, page 199: If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased. Too much cutter clearance. a poorly supported workpiece, or a badly worn machine gear are common causes of chattering.",,1,no,
+14,pwf,yes,"Spindle power: 9253.55 W (high side)
+Torque: 67.3 Nm (high side)
+Rotational speed: 1313 rpm (low side)","Risk: a failure is expected, with an estimated chance of 99.9%.
+
+Readings that raised it: Spindle power: 9253.55 W (high side); Torque: 67.3 Nm (high side); Rotational speed: 1313 rpm (low side).
+
+Checks:
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]","[1] army_milling.pdf, page 21: Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts. The feed and depth of cut also depend upon the type of milling cutter being used.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,1,no,
+15,pwf,yes,"Spindle power: 10017.2 W (high side)
+Torque: 71.6 Nm (high side)
+Rotational speed: 1336 rpm (low side)","Risk: a failure is expected, with an estimated chance of 100.0%.
+
+Readings that raised it: Spindle power: 10017.2 W (high side); Torque: 71.6 Nm (high side); Rotational speed: 1336 rpm (low side).
+
+Checks:
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]","[1] army_milling.pdf, page 21: Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts. The feed and depth of cut also depend upon the type of milling cutter being used.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,1,no,
+16,pwf,yes,"Spindle power: 3026.48 W (low side)
+Torque: 10.8 Nm (low side)
+Rotational speed: 2676 rpm (high side)","Risk: a failure is expected, with an estimated chance of 90.0%.
+
+Readings that raised it: Spindle power: 3026.48 W (low side); Torque: 10.8 Nm (low side); Rotational speed: 2676 rpm (high side).
+
+Checks:
+- The manual says: ""If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased."" [2]","[1] army_milling.pdf, page 22: Most mistakes are made through overspeeding, underspeeding, and overfeeding. Overspeeding may be detected by the occurrence of a squeaking, scraping sound.
+
+[2] army_machine_tools.pdf, page 199: If vibration (referred to as chattering) occurs in the milling machine during the cutting process. the speed should be reduced and the feed increased. Too much cutter clearance. a poorly supported workpiece, or a badly worn machine gear are common causes of chattering.",,1,no,
+17,osf,yes,"Tool strain (wear x torque): 11588.5 min Nm (high side)
+Product grade: low
+Tool wear: 215 min (high side)","Risk: a failure is expected, with an estimated chance of 99.8%.
+
+Readings that raised it: Tool strain (wear x torque): 11588.5 min Nm (high side); Product grade: low; Tool wear: 215 min (high side).
+
+Checks:
+- Keep the cutter sharp [1]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 45: General rules for the care and maintenance of milling cutters are given below: (1) New cutters received from stock are usually wrapped in oilpaper which should not be removed until the cutter is to be used.",,1,no,
+18,osf,yes,"Tool strain (wear x torque): 11020 min Nm (high side)
+Product grade: low
+Torque: 58 Nm (high side)","Risk: a failure is expected, with an estimated chance of 88.5%.
+
+Readings that raised it: Tool strain (wear x torque): 11020 min Nm (high side); Product grade: low; Torque: 58 Nm (high side).
+
+Checks:
+- Keep the cutter sharp [1]
+- The manual says: ""Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts."" [2]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 21: Therefore, the correct amount of feed and depth of cut are interrelated, and in turn are dependent upon the rigidity and power of the machine. Milling machines are limited by the power that they can develop to turn the cutter and the amount of vibration they can resist when using coarse feeds and deep cuts.",,2,no,
+19,osf,yes,"Tool strain (wear x torque): 11175.2 min Nm (high side)
+Tool wear: 229 min (high side)
+Product grade: low","Risk: a failure is expected, with an estimated chance of 96.7%.
+
+Readings that raised it: Tool strain (wear x torque): 11175.2 min Nm (high side); Tool wear: 229 min (high side); Product grade: low.
+
+Checks:
+- Keep the cutter sharp [1]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 45: General rules for the care and maintenance of milling cutters are given below: (1) New cutters received from stock are usually wrapped in oilpaper which should not be removed until the cutter is to be used.",,1,no,
+20,osf,yes,"Tool strain (wear x torque): 11684.8 min Nm (high side)
+Tool wear: 218 min (high side)
+Product grade: low","Risk: a failure is expected, with an estimated chance of 97.5%.
+
+Readings that raised it: Tool strain (wear x torque): 11684.8 min Nm (high side); Tool wear: 218 min (high side); Product grade: low.
+
+Checks:
+- Keep the cutter sharp [1]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 45: General rules for the care and maintenance of milling cutters are given below: (1) New cutters received from stock are usually wrapped in oilpaper which should not be removed until the cutter is to be used.",,1,no,
+21,osf,yes,"Tool strain (wear x torque): 11593.7 min Nm (high side)
+Product grade: low
+Rotational speed: 1345 rpm (low side)","Risk: a failure is expected, with an estimated chance of 98.4%.
+
+Readings that raised it: Tool strain (wear x torque): 11593.7 min Nm (high side); Product grade: low; Rotational speed: 1345 rpm (low side).
+
+Checks:
+- Keep the cutter sharp [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,2,no,
+22,osf,yes,"Tool strain (wear x torque): 11721.6 min Nm (high side)
+Product grade: low
+Rotational speed: 1272 rpm (low side)","Risk: a failure is expected, with an estimated chance of 96.5%.
+
+Readings that raised it: Tool strain (wear x torque): 11721.6 min Nm (high side); Product grade: low; Rotational speed: 1272 rpm (low side).
+
+Checks:
+- Keep the cutter sharp [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [2]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,2,no,
+23,osf,yes,"Tool strain (wear x torque): 12741.2 min Nm (high side)
+Tool wear: 212 min (high side)
+Rotational speed: 1372 rpm (low side)","Risk: a failure is expected, with an estimated chance of 99.5%.
+
+Readings that raised it: Tool strain (wear x torque): 12741.2 min Nm (high side); Tool wear: 212 min (high side); Rotational speed: 1372 rpm (low side).
+
+Checks:
+- Keep the cutter sharp [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [3]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 45: General rules for the care and maintenance of milling cutters are given below: (1) New cutters received from stock are usually wrapped in oilpaper which should not be removed until the cutter is to be used.
+
+[3] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,2,no,
+24,osf,yes,"Tool strain (wear x torque): 12279.5 min Nm (high side)
+Tool wear: 205 min (high side)
+Rotational speed: 1365 rpm (low side)","Risk: a failure is expected, with an estimated chance of 99.2%.
+
+Readings that raised it: Tool strain (wear x torque): 12279.5 min Nm (high side); Tool wear: 205 min (high side); Rotational speed: 1365 rpm (low side).
+
+Checks:
+- Keep the cutter sharp [1]
+- The manual says: ""Table 8-1 lists speeds for high-speed steel milling cutters."" [3]","[1] army_milling.pdf, page 46: Cutters should be kept sharp, because dull cutters require more power to drive them and this power, being transformed into heat, softens the cutting edges. Dull cutters should be marked as such and set aside for grinding.
+
+[2] army_milling.pdf, page 45: General rules for the care and maintenance of milling cutters are given below: (1) New cutters received from stock are usually wrapped in oilpaper which should not be removed until the cutter is to be used.
+
+[3] army_machine_tools.pdf, page 198: If the operator finds that the machine, the milling cutter, or the workpiece cannot be handled suitably at these speeds, immediate readjustments should be made. Table 8-1 lists speeds for high-speed steel milling cutters.",,2,no,
+25,hdf,no,"Gap between process and air temperature: 8.5 K (low side)
+Rotational speed: 1362 rpm (low side)
+Air temperature: 301.6 K (high side)","Risk: a failure is expected, with an estimated chance of 95.0%.
+
+Readings that raised it: Gap between process and air temperature: 8.5 K (low side); Rotational speed: 1362 rpm (low side); Air temperature: 301.6 K (high side).
+
+Checks:
+- The manual says: ""Clean condenser tubes Clean tubes at least annually as part of shutdown procedure."" [1]","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,1,no,
+26,hdf,no,"Gap between process and air temperature: 8 K (low side)
+Rotational speed: 1369 rpm (low side)
+Air temperature: 302.7 K (high side)","Risk: a failure is expected, with an estimated chance of 98.8%.
+
+Readings that raised it: Gap between process and air temperature: 8 K (low side); Rotational speed: 1369 rpm (low side); Air temperature: 302.7 K (high side).
+
+Checks:
+- The manual says: ""Clean condenser tubes Clean tubes at least annually as part of shutdown procedure."" [1]","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,1,no,
+27,pwf,no,"Spindle power: 9047.2 W (high side)
+Torque: 63.2 Nm (high side)
+Rotational speed: 1367 rpm (low side)","Risk: a failure is expected, with an estimated chance of 97.8%.
+
+Readings that raised it: Spindle power: 9047.2 W (high side); Torque: 63.2 Nm (high side); Rotational speed: 1367 rpm (low side).
+
+Checks:
+The manuals do not cover this problem.","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,0,yes,
+28,pwf,no,"Spindle power: 3440.84 W (low side)
+Torque: 12.8 Nm (low side)
+Rotational speed: 2567 rpm (high side)","Risk: a failure is expected, with an estimated chance of 97.0%.
+
+Readings that raised it: Spindle power: 3440.84 W (low side); Torque: 12.8 Nm (low side); Rotational speed: 2567 rpm (high side).
+
+Checks:
+- The manual says: ""Check chiller lockout setpoint Check settings per manufacturer’s specification."" [1]","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,1,no,
+29,osf,no,"Tool strain (wear x torque): 11455.8 min Nm (high side)
+Torque: 62.6 Nm (high side)
+Product grade: low","Risk: a failure is expected, with an estimated chance of 97.2%.
+
+Readings that raised it: Tool strain (wear x torque): 11455.8 min Nm (high side); Torque: 62.6 Nm (high side); Product grade: low.
+
+Checks:
+The manuals do not cover this problem.","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,0,yes,
+30,osf,no,"Tool strain (wear x torque): 11398.8 min Nm (high side)
+Torque: 64.4 Nm (high side)
+Product grade: low","Risk: a failure is expected, with an estimated chance of 95.2%.
+
+Readings that raised it: Tool strain (wear x torque): 11398.8 min Nm (high side); Torque: 64.4 Nm (high side); Product grade: low.
+
+Checks:
+The manuals do not cover this problem.","[1] doe_om_ch9.pdf, page 58: Check chiller lockout setpoint Check settings per manufacturer’s specification. Clean condenser tubes Clean tubes at least annually as part of shutdown procedure.
+
+[2] doe_om_ch9.pdf, page 82: �Filters – With the goal of efficient heat transfer and good air quality, filters are used to prevent particulate matter or other contaminants from entering (or re-circulating) though an air handling system. Filters are classified by ASHRAE Standard 52.2 and rated by their Minimum Efficiency Reporting Value (MERV).
+
+[3] doe_om_ch9.pdf, page 144: Dual-technology sensors cost more than sensors using either US or PIR alone. � Other occupancy sensor features to consider include: Mounting location – Ceiling, high-wall or corner, or wall box.",,0,yes,

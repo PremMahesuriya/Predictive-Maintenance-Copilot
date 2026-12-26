@@ -1,11 +1,13 @@
+import re
 from pathlib import Path
 
+import httpx
 import numpy as np
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from copilot import api, data, eval_rag, predict, rag, train, tune
+from copilot import api, data, eval_rag, eval_reports, predict, rag, report, train, tune
 from copilot.manuals import describe
 from copilot.rag import Retriever
 from copilot.report import DEFAULT_SEARCH, build_queries
@@ -206,3 +208,114 @@ def test_excerpt_reads_checklists_and_skips_captions():
 def test_reasons_can_share_a_passage():
     found = Retriever(MANUALS).search_many(["coolant flow", "sensor cable connector", "coolant flow and fan airflow"])
     assert [n for *_, n in found] == [[0, 2], [1]]
+
+
+def quote_all(content):
+    """A reply that quotes the whole passage it was given."""
+    passage = " ".join(content.split("Passage:")[1].split())
+    return f"Quote: {passage}\nCheck: {passage}"
+
+
+@pytest.fixture
+def llm(monkeypatch):
+    """A stand-in LLM. Set llm.reply to a text, a body (dict), an error or a function of the message."""
+    class Fake:
+        reply, sent = staticmethod(quote_all), []
+
+    fake = Fake()
+    fake.sent = []
+
+    def post(url, json, **kwargs):
+        fake.sent.append({"url": url, "json": json, **kwargs})
+        reply = fake.reply(json["messages"][1]["content"]) if callable(fake.reply) else fake.reply
+        if isinstance(reply, Exception):
+            raise reply
+        body = {"choices": [{"message": {"content": reply}}]} if isinstance(reply, str) else reply
+        return httpx.Response(200, json=body, request=httpx.Request("POST", url))
+
+    report.ask_llm.cache_clear()
+    monkeypatch.setenv("LLM_BASE_URL", "http://llm.test/v1/")
+    monkeypatch.setenv("LLM_MODEL", "stand-in")
+    monkeypatch.setenv("LLM_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(report.httpx, "post", post)
+    yield fake
+    report.ask_llm.cache_clear()
+
+
+def test_llm_report_cites_real_passages(client, llm):
+    body = client.post("/diagnose", json=RISKY).json()
+    assert body["written_by"] == "llm" and body["report_problem"] is None
+    assert body["report"].startswith("Risk: a failure is expected")
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", body["report"])}
+    assert cited and cited <= {s["id"] for s in body["sources"]}
+    assert llm.sent[0]["url"] == "http://llm.test/v1/chat/completions"
+
+
+def test_the_llm_sees_only_what_the_page_shows(client, llm):
+    sources = client.post("/diagnose", json=RISKY).json()["sources"]
+    sent = [s["json"]["messages"][1]["content"].split("Passage:\n")[1] for s in llm.sent]
+    assert sent == [s["excerpt"] for s in sources]
+
+
+def test_the_same_question_is_asked_once(client, llm):
+    client.post("/diagnose", json=RISKY)
+    first = len(llm.sent)
+    client.post("/diagnose", json=RISKY)
+    assert len(llm.sent) == first
+
+
+def test_the_key_is_sent_only_if_there_is_one(client, llm, monkeypatch):
+    client.post("/diagnose", json=RISKY)
+    assert llm.sent[-1]["headers"] == {"Authorization": "Bearer not-a-real-key"}
+    report.ask_llm.cache_clear()
+    monkeypatch.setenv("LLM_API_KEY", "")
+    client.post("/diagnose", json=RISKY)
+    assert llm.sent[-1]["headers"] == {}
+
+
+def test_no_failure_makes_no_llm_call(client, llm):
+    assert client.post("/diagnose", json=SAFE).json()["written_by"] == "template" and not llm.sent
+
+
+@pytest.mark.parametrize("reply", [
+    httpx.ConnectError("offline"), {"error": "bad key"}, {"choices": []}, {"choices": [{"message": {"content": None}}]},
+    "", "Check the belt.", "Quote: Replace the drive belt today.\nCheck: Replace the belt.",
+])
+def test_a_failed_report_keeps_the_warning(client, llm, reply):
+    llm.reply = reply
+    r = client.post("/diagnose", json=RISKY)
+    body = r.json()
+    assert r.status_code == 200 and body["prediction"]["failure_expected"] and body["sources"]
+    assert body["written_by"] == "template" and body["report_problem"] and "belt" not in body["report"]
+
+
+def test_the_report_says_when_nothing_is_covered(client, llm):
+    llm.reply = "NONE"
+    body = client.post("/diagnose", json=RISKY).json()
+    assert body["written_by"] == "llm" and report.NOT_COVERED in body["report"]
+
+
+PASSAGE = "Mills are strong. If vibration occurs, the speed should be reduced. Never run a dull cutter."
+
+
+@pytest.mark.parametrize("quote, check, shown", [
+    ("If vibration occurs, the speed should be reduced.", "If vibration occurs, reduce the speed.",
+     "If vibration occurs, reduce the speed."),
+    # Each of these changes the meaning, so the manual's own sentence is shown
+    ("the speed should be reduced", "Reduce the speed.", "says: \"If vibration occurs, the speed should be reduced.\""),
+    ("the speed should be reduced", "If vibration occurs, reduce the power supply.", "says: \"If vibration"),
+    ("the speed should be reduced", "If vibration occurs, reduce the speed by 50.", "says: \"If vibration"),
+    ("the speed should be reduced", "If", "says: \"If vibration"),
+    ("Never run a dull cutter.", "Run a dull cutter.", "says: \"Never run"),
+])
+def test_only_the_manuals_words_reach_the_report(quote, check, shown):
+    advice = report.find_advice(f"Quote: {quote}\nCheck: {check}", PASSAGE)
+    assert advice == shown if not shown.startswith("says") else shown in advice
+
+
+def test_report_review_sheet():
+    row = {"covered": "yes", "claims": "4", "supported": "3", "says_not_covered": "no"}
+    swapped = {"covered": "no", "claims": "0", "supported": "", "says_not_covered": "yes"}
+    result = eval_reports.score([row, {**row, "supported": ""}, swapped])
+    assert result["supported"] == 0.75 and result["reports checked"] == 1
+    assert result["said so when not covered"] == "1 of 1"

@@ -10,7 +10,8 @@ Last updated: 2026-12-26
 - Phase 2 is under way: four PDF files from two US agencies are in, with 50 draft questions.
 - Phase 3 is nearly done. PostgreSQL with pgvector is left; Docker Desktop must be running.
 - Phase 5 is built. Someone else still needs to try the dashboard without help.
-- **Next:** pgvector, an LLM provider, or check the questions by hand and add the last three [manuals](manuals.md).
+- Phase 4 runs with a free local model (Granite 4.1 3B in Ollama). The 30 reports still need a person's check.
+- **Next:** pgvector, a stronger LLM, or check the questions by hand and add the last three [manuals](manuals.md).
 - The full task list is in [phases.md](phases.md).
 
 ## Current model
@@ -50,12 +51,15 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | Each reason gets one passage, with no fillers | The third slot was often filled with something unrelated |
 | Diagnoses search only pages about mills and their motors | Heat failures were getting advice for grinders and drills |
 | LLM is optional | The project runs without a key |
+| A failed report is not an error | It must never hide the failure warning |
 | Dataset and model stay out of Git | Both can be recreated with the README commands |
 | GitHub Actions tests use made-up data | The dataset, model and manuals aren't in Git, so the real scores must be checked locally |
 
 ## Not proven yet
 
-- The LLM call has never been run.
+- A 3B model can't write a whole report safely: it invented causes and citations. Let it pick sentences only.
+- Two whole-report requests timed out after 60 seconds. None has since the app sets `temperature` and
+  `max_tokens` and sends one excerpt at a time.
 - The 50 questions were drafted by an AI assistant from the manual pages. A person hasn't checked them.
 - Results on real machines are unknown, because the data is synthetic.
 
@@ -65,6 +69,8 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
   choose a model. Don't tune against it.
 - Running `train.py` replaces the tuned model.
 - GitHub installs the newest allowed packages, so a test can fail there after a package update.
+- The model flags none of the 34 plain tool wear failures in the training data. It catches all 209 heat,
+  power and overstrain ones. These numbers are from data it was trained on.
 - Restart the API after retraining or changing manuals.
 - The diagnosis searches were adjusted four times while looking at `eval/diagnoses.json`, so that
   score is optimistic. Don't change the page list to raise it.
@@ -90,3 +96,4 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | 2026-12-26 | Diagnoses limited to pages about mills; heat failures now get fitting pages |
 | 2026-12-26 | Speed, torque and power advice now depends on whether the reading is low or high |
 | 2026-12-26 | GitHub Actions added for both test suites |
+| 2026-12-26 | LLM reports added with a local model, checked quotes and a review tool |

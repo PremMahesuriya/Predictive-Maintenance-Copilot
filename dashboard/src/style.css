@@ -126,7 +126,9 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 18px; border-radius:
 .passage button { border: 0; background: none; padding: 4px 0; margin-left: 8px; color: var(--action); text-decoration: underline; }
 .passage:target { box-shadow: -12px 0 0 var(--ground), -15px 0 0 var(--action); }
 .report { margin-bottom: 28px; }
-.report p { white-space: pre-line; max-width: 70ch; font-size: 17px; margin-top: 8px; }
+.missing { margin-bottom: 20px; padding-left: 12px; border-left: 3px solid var(--edge); }
+.report .hint { margin-top: 4px; }
+.report p:not(.hint) { white-space: pre-line; max-width: 70ch; font-size: 17px; margin-top: 8px; }
 
 .trust { border-top: 1px solid var(--line); }
 .trust dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 12px; }
