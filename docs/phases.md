@@ -10,7 +10,7 @@ notes and resume lines.
 | 3. Better search | **Nearly done**: database left |
 | 4. LLM reports | Not started (basic code exists) |
 | 5. Dashboard | **Nearly done**: user test left |
-| 6. Ship | Not started (code is on GitHub) |
+| 6. Ship | Started: code and automatic tests are on GitHub |
 
 ## Phase 1: ML model
 
@@ -73,7 +73,7 @@ Needs Phase 2, because without real questions there is nothing to compare.
 
 - [x] Push the code to GitHub
 - [ ] Dockerfile and Compose
-- [ ] GitHub Actions running the tests
+- [x] GitHub Actions running the tests
 - [ ] Rate limit
 - [ ] Deploy, making sure the server has a trained model (it isn't in Git)
 - [x] Screenshot in the README

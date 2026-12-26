@@ -51,6 +51,7 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | Diagnoses search only pages about mills and their motors | Heat failures were getting advice for grinders and drills |
 | LLM is optional | The project runs without a key |
 | Dataset and model stay out of Git | Both can be recreated with the README commands |
+| GitHub Actions tests use made-up data | The dataset, model and manuals aren't in Git, so the real scores must be checked locally |
 
 ## Not proven yet
 
@@ -63,6 +64,7 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 - The test set has been scored twice, before and after tuning. Neither score was used to
   choose a model. Don't tune against it.
 - Running `train.py` replaces the tuned model.
+- GitHub installs the newest allowed packages, so a test can fail there after a package update.
 - Restart the API after retraining or changing manuals.
 - The diagnosis searches were adjusted four times while looking at `eval/diagnoses.json`, so that
   score is optimistic. Don't change the page list to raise it.
@@ -87,3 +89,4 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | 2026-12-26 | React dashboard built, then redesigned |
 | 2026-12-26 | Diagnoses limited to pages about mills; heat failures now get fitting pages |
 | 2026-12-26 | Speed, torque and power advice now depends on whether the reading is low or high |
+| 2026-12-26 | GitHub Actions added for both test suites |

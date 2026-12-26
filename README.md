@@ -1,5 +1,7 @@
 # Predictive Maintenance Copilot
 
+[![Tests](https://github.com/PremMahesuriya/Predictive-Maintenance-Copilot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/PremMahesuriya/Predictive-Maintenance-Copilot/actions/workflows/tests.yml)
+
 Predicts machine failure from sensor readings, explains the cause with SHAP, and finds
 the matching repair steps in equipment manuals with RAG.
 
@@ -27,6 +29,9 @@ uvicorn copilot.api:app --app-dir src --reload
 ```
 
 The API documentation is at http://127.0.0.1:8000/docs.
+
+GitHub runs the Python and dashboard tests on every push to `main` and every pull request. They use
+small made-up data, so they check the code, not the model scores below.
 
 ### Dashboard
 
