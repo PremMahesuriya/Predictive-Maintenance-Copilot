@@ -273,6 +273,14 @@ def test_the_key_is_sent_only_if_there_is_one(client, llm, monkeypatch):
     assert llm.sent[-1]["headers"] == {}
 
 
+@pytest.mark.parametrize("wear, due", [(199, False), (200, True), (230, True)])
+def test_a_worn_tool_gets_its_own_warning(client, wear, due):
+    body = client.post("/diagnose", json={**SAFE, "tool_wear": wear}).json()
+    assert body["prediction"]["tool_due"] is due and body["prediction"]["tool_limit"] == 200
+    if not body["prediction"]["failure_expected"]:
+        assert ("due for replacement" in body["report"]) is due
+
+
 def test_no_failure_makes_no_llm_call(client, llm):
     assert client.post("/diagnose", json=SAFE).json()["written_by"] == "template" and not llm.sent
 

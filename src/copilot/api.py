@@ -83,7 +83,10 @@ def predict(reading: Reading):
 def diagnose(reading: Reading):
     result = run(reading)
     if not result["failure_expected"]:
-        return {"prediction": result, "report": "No failure expected.",
+        report = "No failure expected."
+        if result["tool_due"]:
+            report += f" The tool is due for replacement: it has {result['tool_limit']} minutes of wear or more."
+        return {"prediction": result, "report": report,
                 "written_by": "template", "report_problem": None, "sources": []}
     queries, causes = build_queries(result), searchable(result)
     try:

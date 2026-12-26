@@ -1,4 +1,4 @@
-/* Colour is used the way control rooms use it: grey for normal, red only for a fault. */
+/* Colour is used the way control rooms use it: grey for normal, amber for a worn tool, red only for a fault. */
 :root {
   --ink: #182021;
   --muted: #526062;
@@ -13,6 +13,8 @@
   --fault: #c22a1c;
   --fault-bright: #ff7a66;
   --healthy: #1d6a4b;
+  --worn: #875700;
+  --worn-bright: #f5b942;
   --action: #0f5c73;
   --condensed: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
 }
@@ -86,12 +88,16 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 18px; border-radius:
 .floor { stroke: #465555; stroke-width: 1.5; }
 .part.fault path { fill: var(--fault); stroke: #ffc3b9; }
 .part.fault .detail { fill: none; stroke: #ffc3b9; }
+.part.worn path { fill: var(--worn); stroke: #ffdf9e; }
+.part.worn .detail { fill: none; stroke: #ffdf9e; }
 .label path { fill: none; stroke: #5d6d6d; }
 .label circle { fill: var(--stage-line); }
 .label text { fill: var(--stage-text); font: 500 14px var(--condensed); }
 .label .value { fill: #fff; font: 600 20px var(--condensed); }
 .label.fault path { stroke: var(--fault-bright); }
 .label.fault circle, .label.fault text { fill: var(--fault-bright); }
+.label.worn path { stroke: var(--worn-bright); }
+.label.worn circle, .label.worn text { fill: var(--worn-bright); }
 .running .flutes { animation: turn 0.35s linear infinite; }
 @keyframes turn { to { transform: translateY(-14px); } }
 
@@ -102,6 +108,8 @@ input[type='range']::-moz-range-thumb { width: 8px; height: 18px; border-radius:
 .verdict.problem h2 { color: var(--fault-bright); }
 .verdict.failing { background: var(--fault); }
 .verdict.healthy { background: var(--healthy); }
+.verdict.worn { background: var(--worn); }
+.verdict .tool { margin: 6px 0 10px; }
 .verdict.outdated { color: var(--stage-text); }
 .chance strong { display: block; font: 600 80px/1.1 var(--condensed); letter-spacing: -0.02em; }
 .chance.words strong { font-size: 56px; }

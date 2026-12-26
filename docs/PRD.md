@@ -39,6 +39,7 @@ It is a portfolio project built on a synthetic dataset. It is not for use on rea
 | R9 | Say so when the manuals don't cover the problem | 4 | Partly: 3 of 6 test cases |
 | R10 | Provide a web dashboard | 5 | Done, not yet tried by another person |
 | R11 | Provide a public demo | 6 | Not started |
+| R12 | Warn when the tool is due for replacement | 5 | Done, from 200 minutes of wear |
 
 ## Success measures
 

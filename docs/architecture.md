@@ -71,7 +71,7 @@ tool wear.
 | Endpoint | Returns |
 |---|---|
 | `GET /health` | `model_ready` and the model's test scores |
-| `POST /predict` | Model name, probability, threshold, `failure_expected`, drivers |
+| `POST /predict` | Model name, probability, threshold, `failure_expected`, drivers, and `tool_due` with its `tool_limit` in minutes |
 | `POST /diagnose` | The prediction, a report, who wrote it (`llm` or `template`), `report_problem` if the LLM failed, and its sources, each with the readings it was found for |
 | `GET /` | The dashboard, if it has been built |
 
@@ -108,7 +108,8 @@ not an error status.
 - The small local model often gives advice from passages about other equipment (3 of 6 cases). The app only
   gives it milling machine and motor pages.
 - About a third of the pages cited in diagnoses don't fit the failure.
-- The model flags none of the plain tool wear failures in its training data.
+- The model misses nearly all tool wear failures. A fixed rule (`TOOL_LIMIT` in `predict.py`) warns from 200
+  minutes of wear instead. The limit fits this dataset, not real tools.
 - The page waits for the LLM: about 13 seconds when the model has to load first, less after that.
 - The first run needs the internet to download the embedding model.
 - PDF chunks are cut by length, so a section can be split mid-sentence.

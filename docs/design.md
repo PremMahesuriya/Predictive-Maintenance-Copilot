@@ -78,6 +78,8 @@ all on one page.
 | Before the first check | "Not checked yet" beside the drawing |
 | Loading | Button disabled, "Checking..." |
 | No failure | Green result, no reasons or passages |
+| Tool past 200 min, no failure | Amber result, "Replace the tool soon", with the cutter in amber |
+| Tool past 200 min and a failure | Red result, with one line about the tool |
 | Readings changed | Result turns grey and asks for a new check |
 | Invalid input (422) | Message beside the field |
 | No model (503) | "The model isn't ready yet." |
@@ -86,7 +88,7 @@ all on one page.
 
 ## Style
 
-Colour follows control-room practice: grey while things are normal, and red only for a fault or
+Colour follows control-room practice: grey while things are normal, amber for a worn tool, and red only for a fault or
 an error.
 
 | Use | Colours | Contrast |

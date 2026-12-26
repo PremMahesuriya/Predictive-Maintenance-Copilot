@@ -69,7 +69,8 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
   choose a model. Don't tune against it.
 - Running `train.py` replaces the tuned model.
 - GitHub installs the newest allowed packages, so a test can fail there after a package update.
-- The model flags none of the 34 plain tool wear failures in the training data. It catches all 209 heat,
+- A fixed rule warns from 200 minutes of tool wear, because the model flags none of the 34 plain tool wear
+  failures in the training data. Don't move the limit to fit the test rows. It catches all 209 heat,
   power and overstrain ones. These numbers are from data it was trained on.
 - Restart the API after retraining or changing manuals.
 - The diagnosis searches were adjusted four times while looking at `eval/diagnoses.json`, so that
@@ -97,3 +98,4 @@ Diagnoses: a fitting page in the top 3 for 68% of 243 training failures, up from
 | 2026-12-26 | Speed, torque and power advice now depends on whether the reading is low or high |
 | 2026-12-26 | GitHub Actions added for both test suites |
 | 2026-12-26 | LLM reports added with a local model, checked quotes and a review tool |
+| 2026-12-26 | Tool wear warning added from 200 minutes; covers 9 of 10 test cases |

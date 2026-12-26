@@ -1,12 +1,13 @@
 import { isNumber, spindlePower } from './readings.js'
 
 // Side view of a knee-type milling machine. The labels show the current readings.
-export default function Machine({ readings, faults, running }) {
+export default function Machine({ readings, faults, worn, running }) {
   const show = (name, unit, digits = 0) =>
     isNumber(readings[name]) ? `${Number(readings[name]).toLocaleString('en', { maximumFractionDigits: digits })} ${unit}` : 'No reading'
   const power = isNumber(readings.torque) && isNumber(readings.rotational_speed)
     ? `${spindlePower(readings).toFixed(1)} kW` : 'No reading'
-  const part = (name) => `part ${faults.has(name) ? 'fault' : ''}`
+  const mark = (name) => faults.has(name) ? 'fault' : name === 'cutter' && worn ? 'worn' : ''
+  const part = (name) => `part ${mark(name)}`
   const labels = [
     { part: 'motor', name: 'Spindle power', value: power, y: 44, to: [318, 58] },
     { part: 'spindle', name: 'Rotational speed', value: show('rotational_speed', 'rpm'), y: 112, to: [307, 180] },
@@ -17,7 +18,8 @@ export default function Machine({ readings, faults, running }) {
   return (
     <svg className={running ? 'machine running' : 'machine'} viewBox="0 0 620 400" role="img"
       aria-label={faults.size ? 'Milling machine, with the parts linked to the predicted failure marked in red'
-        : 'Milling machine with the current readings'}>
+        : worn ? 'Milling machine, with the cutter marked in amber because it is due for replacement'
+          : 'Milling machine with the current readings'}>
       <defs>
         <clipPath id="flutes"><path d="M275 230h22v38l-4 6h-14l-4-6z" /></clipPath>
       </defs>
@@ -74,7 +76,7 @@ export default function Machine({ readings, faults, running }) {
         <text className="value" x="8" y="44">{show('air_temperature', 'K', 1)}</text>
       </g>
       {labels.map((l) => (
-        <g key={l.name} className={`label ${faults.has(l.part) ? 'fault' : ''}`}>
+        <g key={l.name} className={`label ${mark(l.part)}`}>
           <path d={`M446 ${l.y - 6}H424L${l.to[0]} ${l.to[1]}`} />
           <circle cx={l.to[0]} cy={l.to[1]} r="3" />
           <text x="456" y={l.y - 12}>{l.name}</text>

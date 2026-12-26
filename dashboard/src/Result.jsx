@@ -12,11 +12,16 @@ export function Verdict({ answer, checking }) {
   if (!prediction) {
     return <div className="verdict idle"><h2>Not checked yet</h2><p>Set the readings, then select Diagnose.</p></div>
   }
-  const { probability, threshold, failure_expected: failing } = prediction
-  const state = answer.outdated ? 'outdated' : failing ? 'failing' : 'healthy'
+  const { probability, threshold, failure_expected: failing, tool_due: toolDue, tool_limit: toolLimit } = prediction
+  const state = answer.outdated ? 'outdated' : failing ? 'failing' : toolDue ? 'worn' : 'healthy'
   return (
     <div className={`verdict ${state}`}>
-      <h2>{failing ? 'Failure expected' : 'No failure expected'}</h2>
+      <h2>{failing ? 'Failure expected' : toolDue ? 'Replace the tool soon' : 'No failure expected'}</h2>
+      {toolDue && (
+        <p className="tool">
+          {failing ? 'The tool is also due for replacement: it' : 'No failure is expected yet, but the tool'} has {toolLimit} minutes of wear or more.
+        </p>
+      )}
       <p className={probability < 0.001 || probability > 0.999 ? 'chance words' : 'chance'}><strong>{percent(probability)}</strong> estimated chance of failure</p>
       <div className="scale" aria-hidden="true">
         <div style={{ width: `${probability * 100}%` }} />

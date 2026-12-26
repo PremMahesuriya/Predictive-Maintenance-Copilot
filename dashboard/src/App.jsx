@@ -69,7 +69,7 @@ export default function App() {
           onBlur={(name) => setTouched({ ...touched, [name]: true })} onLoad={load} onSubmit={submit} />
         <div className="outcome" ref={answerArea}>
           <div className="stage">
-            <Machine readings={readings} faults={partsAtFault(current?.prediction)} running={checking} />
+            <Machine readings={readings} faults={partsAtFault(current?.prediction)} worn={Boolean(current?.prediction?.tool_due)} running={checking} />
             <div role="status"><Verdict answer={answer} checking={checking} /></div>
           </div>
           {!checking && answer?.result?.prediction.failure_expected && <Causes result={answer.result} />}

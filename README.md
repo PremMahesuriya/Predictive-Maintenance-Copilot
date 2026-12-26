@@ -101,8 +101,20 @@ Tuned Random Forest on the 20% test set: PR-AUC 0.901, F1 0.889, precision 0.966
 `copilot.train` and `copilot.tune` both write `models/model.joblib`, so the last one you run is
 the model the API uses.
 
-**Blind spot:** the model catches the heat, power and overstrain failures in its training data, but none
-of the 34 plain tool wear failures. A low score doesn't mean the tool is fine.
+### Tool wear warning
+
+The model rarely sees tool wear failures coming, so a low score doesn't mean the tool is fine. A separate
+rule says "Replace the tool soon" from 200 minutes of wear. The limit comes from the training rows, where
+all 36 tool wear failures happened at 203 minutes or later. On the 2,000 test rows:
+
+| | Model alone | Model or tool warning |
+|---|---|---|
+| Tool wear failures covered | 1 of 10 | 9 of 10 |
+| All failures covered | 56 of 68 | 65 of 68 |
+| Rows without a failure that get a message | 2 | 151 |
+
+The warning is not a failure prediction: most tools past the limit still work. The model's scores above
+don't include it.
 
 ## Search results
 
