@@ -49,5 +49,14 @@ Tuned Random Forest on the 20% test set: PR-AUC 0.901, F1 0.889, precision 0.966
 `copilot.train` and `copilot.tune` both write `models/model.joblib`, so the last one you run is
 the model the API uses.
 
-See [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) for the full plan.
+## Documents
+
+- [PRD](docs/PRD.md): what the project does and for whom
+- [Architecture](docs/architecture.md): how it works
+- [Rules](docs/rules.md): how to change it safely
+- [Phases](docs/phases.md): what is done and what is next
+- [Design](docs/design.md): the planned dashboard
+- [Memory](docs/memory.md): decisions, results and warnings
+- [Build plan](docs/BUILD_PLAN.md): the original plan and interview notes
+
 Dataset: AI4I 2020 Predictive Maintenance Dataset, UCI Machine Learning Repository.
